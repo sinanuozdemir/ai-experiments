@@ -1,0 +1,16 @@
+version = "1.0"
+
+[task]
+name = "compactbench/pylint-6903"
+
+[environment]
+build_timeout_sec = 600
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 30
+environment_mode = "shared"

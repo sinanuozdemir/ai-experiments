@@ -12,3 +12,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# OS / editor
+.DS_Store
+.cursor/
+.vscode/

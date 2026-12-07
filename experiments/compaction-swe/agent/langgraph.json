@@ -1,0 +1,9 @@
+{
+  "graphs": {
+    "agent": "./agent.py:make_graph"
+  },
+  "dependencies": [
+    "langchain>=1.4,<1.6",
+    "langchain-fireworks>=1.5,<2"
+  ]
+}

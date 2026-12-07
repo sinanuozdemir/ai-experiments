@@ -9,3 +9,5 @@ matplotlib
 pandas
 numpy
 tqdm
+langchain
+langchain-fireworks

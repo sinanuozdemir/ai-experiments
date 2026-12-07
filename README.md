@@ -23,5 +23,6 @@ pip install -r requirements.txt
 | FloorPlanCAD symbol counting | Can a small open vision model, fine-tuned, read real CAD floor plans as well as frontier models? (And what if the Hugging Face labels are scrambled?) | [experiments/floorplancad-symbol-counting](experiments/floorplancad-symbol-counting/) |
 | Engineering drawings → JSON | Do prompting and fine-tuning get a small open vision model past frontier models at extracting structured data from engineering drawings? | [experiments/eng-drawings-extraction](experiments/eng-drawings-extraction/) |
 | Meta hackathon: Muse open models | Does Muse Spark Open beat DeepSeek on short-answer text, does more reasoning effort help, and can a fine-tuned Muse Glimmer route prompts? | [experiments/meta-hackathon-muse](experiments/meta-hackathon-muse/) |
+| Conversation compaction for a coding agent | Which model should summarize a coding agent's history on SWE-bench, and is Ultra-fast serving worth 4x the price per token? | [experiments/compaction-swe](experiments/compaction-swe/) |
 
 Always more to come.

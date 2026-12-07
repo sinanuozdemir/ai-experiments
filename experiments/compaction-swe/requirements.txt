@@ -1,0 +1,13 @@
+# Notebook + analysis (the repo-root requirements.txt covers the rest)
+python-dotenv
+pandas
+numpy
+scipy
+matplotlib
+tqdm
+pyarrow
+# The agent itself runs inside each E2B sandbox; Harbor installs these there from agent/langgraph.json
+langchain>=1.4,<1.6
+langchain-fireworks>=1.5,<2
+# Harbor is a CLI, installed separately:
+#   uv tool install 'harbor[e2b]==0.21.0'
