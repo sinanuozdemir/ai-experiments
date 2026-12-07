@@ -1,0 +1,1114 @@
+{
+  "policy": "glimmer_distill_rl_big",
+  "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+  "tasks": [
+    "book-flight",
+    "choose-date",
+    "choose-date-easy",
+    "choose-list",
+    "click-checkboxes-large",
+    "click-checkboxes-soft",
+    "click-checkboxes-transfer",
+    "click-collapsible",
+    "click-collapsible-2",
+    "click-color",
+    "click-menu",
+    "click-pie",
+    "click-shades",
+    "click-shape",
+    "click-tab-2",
+    "click-tab-2-hard",
+    "count-shape",
+    "email-inbox",
+    "email-inbox-forward-nl",
+    "enter-date",
+    "enter-text-dynamic",
+    "enter-time",
+    "find-midpoint",
+    "focus-text-2",
+    "grid-coordinate",
+    "identify-shape",
+    "login-user",
+    "social-media",
+    "use-autocomplete",
+    "use-spinner"
+  ],
+  "seeds": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "step_cap": 20,
+  "temperature": 1.0,
+  "per_task": {
+    "book-flight": {
+      "task": "book-flight",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-date": {
+      "task": "choose-date",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        10,
+        14,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-date-easy": {
+      "task": "choose-date-easy",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        4,
+        9,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-list": {
+      "task": "choose-list",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        8,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "click-checkboxes-large": {
+      "task": "click-checkboxes-large",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        1,
+        6,
+        5,
+        11,
+        20,
+        6,
+        9,
+        4
+      ]
+    },
+    "click-checkboxes-soft": {
+      "task": "click-checkboxes-soft",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "steps": [
+        5,
+        6,
+        1,
+        4,
+        10,
+        4,
+        1,
+        2
+      ]
+    },
+    "click-checkboxes-transfer": {
+      "task": "click-checkboxes-transfer",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        6,
+        2,
+        4,
+        1,
+        20,
+        2,
+        2
+      ]
+    },
+    "click-collapsible": {
+      "task": "click-collapsible",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        13,
+        1,
+        20,
+        15,
+        4,
+        1
+      ]
+    },
+    "click-collapsible-2": {
+      "task": "click-collapsible-2",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        3,
+        7,
+        3,
+        17,
+        20,
+        2,
+        4
+      ]
+    },
+    "click-color": {
+      "task": "click-color",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-menu": {
+      "task": "click-menu",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "steps": [
+        20,
+        1,
+        20,
+        3,
+        8,
+        6,
+        1,
+        20
+      ]
+    },
+    "click-pie": {
+      "task": "click-pie",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "steps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "click-shades": {
+      "task": "click-shades",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        1,
+        4,
+        2,
+        2,
+        6,
+        3,
+        7,
+        4
+      ]
+    },
+    "click-shape": {
+      "task": "click-shape",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-tab-2": {
+      "task": "click-tab-2",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        8,
+        20,
+        1,
+        2,
+        1,
+        20,
+        20
+      ]
+    },
+    "click-tab-2-hard": {
+      "task": "click-tab-2-hard",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "steps": [
+        2,
+        3,
+        3,
+        2,
+        2,
+        12,
+        9,
+        7
+      ]
+    },
+    "count-shape": {
+      "task": "count-shape",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    "email-inbox": {
+      "task": "email-inbox",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "steps": [
+        20,
+        1,
+        20,
+        20,
+        2,
+        20,
+        1,
+        20
+      ]
+    },
+    "email-inbox-forward-nl": {
+      "task": "email-inbox-forward-nl",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        12,
+        20,
+        16,
+        20,
+        20
+      ]
+    },
+    "enter-date": {
+      "task": "enter-date",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "steps": [
+        4,
+        6,
+        4,
+        8,
+        5,
+        5,
+        8,
+        5
+      ]
+    },
+    "enter-text-dynamic": {
+      "task": "enter-text-dynamic",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        6,
+        5,
+        20,
+        5,
+        15,
+        3,
+        4,
+        9
+      ]
+    },
+    "enter-time": {
+      "task": "enter-time",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        4,
+        10,
+        8,
+        20,
+        10,
+        14,
+        6
+      ]
+    },
+    "find-midpoint": {
+      "task": "find-midpoint",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        4,
+        3,
+        20,
+        13,
+        20,
+        20,
+        12
+      ]
+    },
+    "focus-text-2": {
+      "task": "focus-text-2",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1
+      ]
+    },
+    "grid-coordinate": {
+      "task": "grid-coordinate",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        6,
+        8,
+        3,
+        12,
+        2,
+        1,
+        1,
+        5
+      ]
+    },
+    "identify-shape": {
+      "task": "identify-shape",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    "login-user": {
+      "task": "login-user",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        5,
+        4,
+        6,
+        11,
+        6,
+        5,
+        5,
+        9
+      ]
+    },
+    "social-media": {
+      "task": "social-media",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        7,
+        20,
+        20,
+        18,
+        20,
+        20
+      ]
+    },
+    "use-autocomplete": {
+      "task": "use-autocomplete",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        7,
+        4,
+        6,
+        6,
+        5,
+        6,
+        5,
+        6
+      ]
+    },
+    "use-spinner": {
+      "task": "use-spinner",
+      "checkpoint": "<account>/<run>/glimrl-big-distill-step20",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        6,
+        5,
+        20,
+        4,
+        7,
+        20,
+        20,
+        20
+      ]
+    }
+  },
+  "summary": {
+    "episodes": 240,
+    "solved": 83,
+    "pass_at_1": 0.3458333333333333,
+    "pass_at_8": 0.7666666666666667,
+    "pass_all_8": 0.06666666666666667,
+    "tasks_at_zero": 7,
+    "tasks_at_full": 2,
+    "steps_per_solve": 4.493975903614458,
+    "curves": {
+      "1": {
+        "pass_at_k": 0.3458333333333333,
+        "pass_all_k": 0.3458333333333333
+      },
+      "2": {
+        "pass_at_k": 0.4892857142857141,
+        "pass_all_k": 0.2023809523809523
+      },
+      "3": {
+        "pass_at_k": 0.5749999999999998,
+        "pass_all_k": 0.14464285714285716
+      },
+      "4": {
+        "pass_at_k": 0.6352380952380953,
+        "pass_all_k": 0.1123809523809524
+      },
+      "5": {
+        "pass_at_k": 0.681547619047619,
+        "pass_all_k": 0.09166666666666666
+      },
+      "6": {
+        "pass_at_k": 0.7178571428571429,
+        "pass_all_k": 0.07857142857142857
+      },
+      "7": {
+        "pass_at_k": 0.7458333333333333,
+        "pass_all_k": 0.07083333333333333
+      },
+      "8": {
+        "pass_at_k": 0.7666666666666667,
+        "pass_all_k": 0.06666666666666667
+      }
+    }
+  }
+}

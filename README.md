@@ -24,5 +24,6 @@ pip install -r requirements.txt
 | Engineering drawings → JSON | Do prompting and fine-tuning get a small open vision model past frontier models at extracting structured data from engineering drawings? | [experiments/eng-drawings-extraction](experiments/eng-drawings-extraction/) |
 | Meta hackathon: Muse open models | Does Muse Spark Open beat DeepSeek on short-answer text, does more reasoning effort help, and can a fine-tuned Muse Glimmer route prompts? | [experiments/meta-hackathon-muse](experiments/meta-hackathon-muse/) |
 | Conversation compaction for a coding agent | Which model should summarize a coding agent's history on SWE-bench, and is Ultra-fast serving worth 4x the price per token? | [experiments/compaction-swe](experiments/compaction-swe/) |
+| Pixel computer use on MiniWoB++ | Does distilling Kimi K3 into Muse Glimmer 30B before RL beat RL alone at operating web pages from screenshots? | [experiments/browser-cua-rl](experiments/browser-cua-rl/) |
 
 Always more to come.

@@ -1,0 +1,1083 @@
+{
+  "policy": "k3",
+  "tasks": [
+    "book-flight",
+    "choose-date",
+    "choose-date-easy",
+    "choose-list",
+    "click-checkboxes-large",
+    "click-checkboxes-soft",
+    "click-checkboxes-transfer",
+    "click-collapsible",
+    "click-collapsible-2",
+    "click-color",
+    "click-menu",
+    "click-pie",
+    "click-shades",
+    "click-shape",
+    "click-tab-2",
+    "click-tab-2-hard",
+    "count-shape",
+    "email-inbox",
+    "email-inbox-forward-nl",
+    "enter-date",
+    "enter-text-dynamic",
+    "enter-time",
+    "find-midpoint",
+    "focus-text-2",
+    "grid-coordinate",
+    "identify-shape",
+    "login-user",
+    "social-media",
+    "use-autocomplete",
+    "use-spinner"
+  ],
+  "seeds": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "step_cap": 20,
+  "temperature": 1.0,
+  "per_task": {
+    "book-flight": {
+      "task": "book-flight",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        12,
+        18,
+        15,
+        12,
+        14,
+        14,
+        12
+      ]
+    },
+    "choose-date": {
+      "task": "choose-date",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        6,
+        6,
+        12,
+        6,
+        12,
+        3,
+        9,
+        15
+      ]
+    },
+    "choose-date-easy": {
+      "task": "choose-date-easy",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        3,
+        3,
+        3,
+        3,
+        7,
+        3,
+        3,
+        3
+      ]
+    },
+    "choose-list": {
+      "task": "choose-list",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "click-checkboxes-large": {
+      "task": "click-checkboxes-large",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        12,
+        11,
+        9,
+        11,
+        7,
+        15,
+        9,
+        8
+      ]
+    },
+    "click-checkboxes-soft": {
+      "task": "click-checkboxes-soft",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        2,
+        5,
+        6,
+        4,
+        3,
+        5,
+        2
+      ]
+    },
+    "click-checkboxes-transfer": {
+      "task": "click-checkboxes-transfer",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        3,
+        2,
+        3,
+        1,
+        4,
+        2,
+        1
+      ]
+    },
+    "click-collapsible": {
+      "task": "click-collapsible",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "steps": [
+        2,
+        2,
+        2,
+        2,
+        6,
+        2,
+        2,
+        1
+      ]
+    },
+    "click-collapsible-2": {
+      "task": "click-collapsible-2",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        2,
+        3,
+        18,
+        3,
+        20,
+        2,
+        3,
+        3
+      ]
+    },
+    "click-color": {
+      "task": "click-color",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-menu": {
+      "task": "click-menu",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-pie": {
+      "task": "click-pie",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "click-shades": {
+      "task": "click-shades",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        20,
+        6,
+        15,
+        6,
+        5,
+        5,
+        7
+      ]
+    },
+    "click-shape": {
+      "task": "click-shape",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-tab-2": {
+      "task": "click-tab-2",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        2,
+        5,
+        2,
+        5,
+        1,
+        2,
+        2
+      ]
+    },
+    "click-tab-2-hard": {
+      "task": "click-tab-2-hard",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        2,
+        1,
+        8,
+        2,
+        2,
+        4,
+        3,
+        2
+      ]
+    },
+    "count-shape": {
+      "task": "count-shape",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "email-inbox": {
+      "task": "email-inbox",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        1,
+        20,
+        20,
+        20,
+        20,
+        1,
+        16
+      ]
+    },
+    "email-inbox-forward-nl": {
+      "task": "email-inbox-forward-nl",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "steps": [
+        10,
+        9,
+        10,
+        10,
+        12,
+        9,
+        9,
+        4
+      ]
+    },
+    "enter-date": {
+      "task": "enter-date",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        7,
+        3,
+        4,
+        7,
+        6,
+        4,
+        10,
+        7
+      ]
+    },
+    "enter-text-dynamic": {
+      "task": "enter-text-dynamic",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        14,
+        5,
+        6,
+        19,
+        11,
+        10,
+        14
+      ]
+    },
+    "enter-time": {
+      "task": "enter-time",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        8,
+        3
+      ]
+    },
+    "find-midpoint": {
+      "task": "find-midpoint",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        7,
+        20,
+        15
+      ]
+    },
+    "focus-text-2": {
+      "task": "focus-text-2",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "grid-coordinate": {
+      "task": "grid-coordinate",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "identify-shape": {
+      "task": "identify-shape",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "login-user": {
+      "task": "login-user",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        12,
+        7,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7
+      ]
+    },
+    "social-media": {
+      "task": "social-media",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "steps": [
+        20,
+        4,
+        2,
+        2,
+        20,
+        2,
+        20,
+        3
+      ]
+    },
+    "use-autocomplete": {
+      "task": "use-autocomplete",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        7,
+        4,
+        4,
+        5,
+        7,
+        5,
+        4
+      ]
+    },
+    "use-spinner": {
+      "task": "use-spinner",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        6,
+        5,
+        20,
+        4,
+        20,
+        11,
+        20,
+        20
+      ]
+    }
+  },
+  "summary": {
+    "episodes": 240,
+    "solved": 186,
+    "pass_at_1": 0.775,
+    "pass_at_8": 0.9666666666666667,
+    "pass_all_8": 0.5666666666666667,
+    "tasks_at_zero": 1,
+    "tasks_at_full": 17,
+    "steps_per_solve": 4.462365591397849,
+    "curves": {
+      "1": {
+        "pass_at_k": 0.775,
+        "pass_all_k": 0.775
+      },
+      "2": {
+        "pass_at_k": 0.8559523809523808,
+        "pass_all_k": 0.6940476190476192
+      },
+      "3": {
+        "pass_at_k": 0.8958333333333333,
+        "pass_all_k": 0.6529761904761905
+      },
+      "4": {
+        "pass_at_k": 0.9204761904761904,
+        "pass_all_k": 0.6271428571428572
+      },
+      "5": {
+        "pass_at_k": 0.9369047619047619,
+        "pass_all_k": 0.6083333333333333
+      },
+      "6": {
+        "pass_at_k": 0.9488095238095239,
+        "pass_all_k": 0.5928571428571429
+      },
+      "7": {
+        "pass_at_k": 0.9583333333333334,
+        "pass_all_k": 0.5791666666666667
+      },
+      "8": {
+        "pass_at_k": 0.9666666666666667,
+        "pass_all_k": 0.5666666666666667
+      }
+    }
+  }
+}

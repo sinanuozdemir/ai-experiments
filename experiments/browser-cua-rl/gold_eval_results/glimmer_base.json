@@ -1,0 +1,1114 @@
+{
+  "policy": "glimmer_base",
+  "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+  "tasks": [
+    "book-flight",
+    "choose-date",
+    "choose-date-easy",
+    "choose-list",
+    "click-checkboxes-large",
+    "click-checkboxes-soft",
+    "click-checkboxes-transfer",
+    "click-collapsible",
+    "click-collapsible-2",
+    "click-color",
+    "click-menu",
+    "click-pie",
+    "click-shades",
+    "click-shape",
+    "click-tab-2",
+    "click-tab-2-hard",
+    "count-shape",
+    "email-inbox",
+    "email-inbox-forward-nl",
+    "enter-date",
+    "enter-text-dynamic",
+    "enter-time",
+    "find-midpoint",
+    "focus-text-2",
+    "grid-coordinate",
+    "identify-shape",
+    "login-user",
+    "social-media",
+    "use-autocomplete",
+    "use-spinner"
+  ],
+  "seeds": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "step_cap": 20,
+  "temperature": 1.0,
+  "per_task": {
+    "book-flight": {
+      "task": "book-flight",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-date": {
+      "task": "choose-date",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-date-easy": {
+      "task": "choose-date-easy",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "choose-list": {
+      "task": "choose-list",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        1,
+        20
+      ]
+    },
+    "click-checkboxes-large": {
+      "task": "click-checkboxes-large",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        2,
+        3,
+        1,
+        11,
+        11,
+        1,
+        5,
+        1
+      ]
+    },
+    "click-checkboxes-soft": {
+      "task": "click-checkboxes-soft",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        3,
+        11,
+        12,
+        6,
+        3,
+        8,
+        20
+      ]
+    },
+    "click-checkboxes-transfer": {
+      "task": "click-checkboxes-transfer",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "steps": [
+        4,
+        2,
+        6,
+        2,
+        20,
+        1,
+        20,
+        1
+      ]
+    },
+    "click-collapsible": {
+      "task": "click-collapsible",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        8,
+        20,
+        6,
+        20,
+        8,
+        20,
+        1
+      ]
+    },
+    "click-collapsible-2": {
+      "task": "click-collapsible-2",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "click-color": {
+      "task": "click-color",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        7,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        20
+      ]
+    },
+    "click-menu": {
+      "task": "click-menu",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        1,
+        2,
+        20,
+        20,
+        20
+      ]
+    },
+    "click-pie": {
+      "task": "click-pie",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        5,
+        17,
+        20,
+        6,
+        20
+      ]
+    },
+    "click-shades": {
+      "task": "click-shades",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        10,
+        20,
+        20,
+        4,
+        20,
+        20,
+        2,
+        3
+      ]
+    },
+    "click-shape": {
+      "task": "click-shape",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "click-tab-2": {
+      "task": "click-tab-2",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        1,
+        20,
+        20,
+        20,
+        17,
+        4,
+        20
+      ]
+    },
+    "click-tab-2-hard": {
+      "task": "click-tab-2-hard",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        4,
+        4,
+        20,
+        20,
+        15,
+        20,
+        2,
+        20
+      ]
+    },
+    "count-shape": {
+      "task": "count-shape",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "email-inbox": {
+      "task": "email-inbox",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "email-inbox-forward-nl": {
+      "task": "email-inbox-forward-nl",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "enter-date": {
+      "task": "enter-date",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        6,
+        6,
+        19,
+        7
+      ]
+    },
+    "enter-text-dynamic": {
+      "task": "enter-text-dynamic",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        7,
+        1,
+        20,
+        20
+      ]
+    },
+    "enter-time": {
+      "task": "enter-time",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        2,
+        10,
+        3,
+        1,
+        7,
+        8,
+        10,
+        10
+      ]
+    },
+    "find-midpoint": {
+      "task": "find-midpoint",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        17
+      ]
+    },
+    "focus-text-2": {
+      "task": "focus-text-2",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        20,
+        6,
+        2,
+        3,
+        6,
+        2,
+        1,
+        6
+      ]
+    },
+    "grid-coordinate": {
+      "task": "grid-coordinate",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        11,
+        20,
+        20
+      ]
+    },
+    "identify-shape": {
+      "task": "identify-shape",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "steps": [
+        2,
+        18,
+        2,
+        5,
+        7,
+        4,
+        2,
+        7
+      ]
+    },
+    "login-user": {
+      "task": "login-user",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "social-media": {
+      "task": "social-media",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "use-autocomplete": {
+      "task": "use-autocomplete",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "use-spinner": {
+      "task": "use-spinner",
+      "checkpoint": "base:accounts/fireworks/models/muse-glimmer-30b",
+      "seeds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "solved": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        20,
+        20,
+        20,
+        20,
+        18,
+        20,
+        20,
+        20
+      ]
+    }
+  },
+  "summary": {
+    "episodes": 240,
+    "solved": 26,
+    "pass_at_1": 0.10833333333333334,
+    "pass_at_8": 0.26666666666666666,
+    "pass_all_8": 0.0,
+    "tasks_at_zero": 22,
+    "tasks_at_full": 0,
+    "steps_per_solve": 4.0,
+    "curves": {
+      "1": {
+        "pass_at_k": 0.10833333333333334,
+        "pass_all_k": 0.10833333333333334
+      },
+      "2": {
+        "pass_at_k": 0.16428571428571428,
+        "pass_all_k": 0.052380952380952375
+      },
+      "3": {
+        "pass_at_k": 0.19642857142857142,
+        "pass_all_k": 0.028571428571428574
+      },
+      "4": {
+        "pass_at_k": 0.2180952380952381,
+        "pass_all_k": 0.015238095238095238
+      },
+      "5": {
+        "pass_at_k": 0.23452380952380952,
+        "pass_all_k": 0.007142857142857143
+      },
+      "6": {
+        "pass_at_k": 0.24761904761904763,
+        "pass_all_k": 0.0023809523809523807
+      },
+      "7": {
+        "pass_at_k": 0.25833333333333336,
+        "pass_all_k": 0.0
+      },
+      "8": {
+        "pass_at_k": 0.26666666666666666,
+        "pass_all_k": 0.0
+      }
+    }
+  }
+}
