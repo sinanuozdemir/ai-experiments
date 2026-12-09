@@ -36,8 +36,6 @@ Prompt: standalone HTML + inline CSS hero section for an independent architectur
 
 ![Base vs Taste rendered HTML hero pages](figures/taste_hero_comparison.png)
 
-Base produced a single-column editorial hero in 960 output tokens (4.9s). Taste spent 3,627 tokens (14.3s) to build a drafting-vellum layout with a subtle grid, hairline header/footer, responsive breakpoint, and an inline one-point-perspective SVG pavilion whose strokes animate in. Two prompt deviations on Taste's side: it added a small `<script>` for cursor parallax and appended a **Design notes** section after `</html>`, whereas base returned HTML only.
-
 ## Run it
 
 ```bash
