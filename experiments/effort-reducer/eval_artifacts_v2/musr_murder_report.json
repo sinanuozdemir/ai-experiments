@@ -1,0 +1,141 @@
+{
+  "benchmark": "TAUR-Lab/MuSR:murder_mysteries",
+  "questions": 250,
+  "samples_per_arm": 4,
+  "results": [
+    {
+      "tasks": 250,
+      "reference": "base-default",
+      "candidate": "tuned-default",
+      "family": "heldout",
+      "reduction": {
+        "n_tasks": 250,
+        "baseline_mean": 2588.234,
+        "treatment_mean": 821.874,
+        "pct_reduction": 0.6824576139560797,
+        "lo": 0.6680420479883733,
+        "hi": 0.6969310419480864
+      },
+      "ref_accuracy": 0.674,
+      "candidate_accuracy": 0.76,
+      "accuracy_delta": 0.08670550000000013,
+      "accuracy_lo": 0.051,
+      "accuracy_hi": 0.123,
+      "verdict": "pass"
+    },
+    {
+      "tasks": 250,
+      "reference": "base-low",
+      "candidate": "tuned-low",
+      "family": "heldout",
+      "reduction": {
+        "n_tasks": 250,
+        "baseline_mean": 219.468,
+        "treatment_mean": 145.13,
+        "pct_reduction": 0.3387190843312009,
+        "lo": 0.3125624822724715,
+        "hi": 0.3644161140920894
+      },
+      "ref_accuracy": 0.698,
+      "candidate_accuracy": 0.709,
+      "accuracy_delta": 0.010303,
+      "accuracy_lo": -0.014,
+      "accuracy_hi": 0.037,
+      "verdict": "pass"
+    }
+  ],
+  "tokens": {
+    "base-default": {
+      "reasoning_all": {
+        "n": 1000,
+        "p50": 2478.0,
+        "p90": 3991.0,
+        "mean": 2588.234,
+        "total": 2588234
+      },
+      "reasoning_correct": {
+        "n": 674,
+        "p50": 2343.5,
+        "p90": 3816.0000000000005,
+        "mean": 2464.106824925816,
+        "total": 1660808
+      },
+      "completion_all": {
+        "n": 1000,
+        "p50": 2561.5,
+        "p90": 4082.0,
+        "mean": 2692.561,
+        "total": 2692561
+      }
+    },
+    "tuned-default": {
+      "reasoning_all": {
+        "n": 1000,
+        "p50": 671.0,
+        "p90": 1541.1,
+        "mean": 821.874,
+        "total": 821874
+      },
+      "reasoning_correct": {
+        "n": 760,
+        "p50": 632.5,
+        "p90": 1433.2,
+        "mean": 767.525,
+        "total": 583319
+      },
+      "completion_all": {
+        "n": 1000,
+        "p50": 703.5,
+        "p90": 1553.1,
+        "mean": 846.51,
+        "total": 846510
+      }
+    },
+    "base-low": {
+      "reasoning_all": {
+        "n": 1000,
+        "p50": 194.0,
+        "p90": 355.0,
+        "mean": 219.468,
+        "total": 219468
+      },
+      "reasoning_correct": {
+        "n": 698,
+        "p50": 183.0,
+        "p90": 321.0,
+        "mean": 205.823782234957,
+        "total": 143665
+      },
+      "completion_all": {
+        "n": 1000,
+        "p50": 211.0,
+        "p90": 368.0,
+        "mean": 235.182,
+        "total": 235182
+      }
+    },
+    "tuned-low": {
+      "reasoning_all": {
+        "n": 1000,
+        "p50": 128.0,
+        "p90": 232.0,
+        "mean": 145.13,
+        "total": 145130
+      },
+      "reasoning_correct": {
+        "n": 709,
+        "p50": 124.0,
+        "p90": 217.20000000000005,
+        "mean": 138.94640338504936,
+        "total": 98513
+      },
+      "completion_all": {
+        "n": 1000,
+        "p50": 141.0,
+        "p90": 245.10000000000002,
+        "mean": 158.265,
+        "total": 158265
+      }
+    }
+  }
+}

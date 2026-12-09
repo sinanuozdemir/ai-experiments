@@ -1,0 +1,71 @@
+{
+  "gates": {
+    "dumb500_math": {
+      "parsed": 0.9939759036144579,
+      "answer_correct": 0.9939759036144579,
+      "clean": 0.9939759036144579,
+      "length_pass": 0.7771084337349398,
+      "preservation_pass": 0.6927710843373494,
+      "accepted": 0.6927710843373494,
+      "candidates": 166
+    },
+    "dumb500_chat": {
+      "parsed": 1.0,
+      "answer_correct": 0.9621212121212122,
+      "clean": 1.0,
+      "length_pass": 1.0,
+      "preservation_pass": 0.8939393939393939,
+      "accepted": 0.8939393939393939,
+      "candidates": 132
+    },
+    "gsm8k": {
+      "parsed": 1.0,
+      "answer_correct": 1.0,
+      "clean": 1.0,
+      "length_pass": 0.365,
+      "preservation_pass": 0.35,
+      "accepted": 0.35,
+      "candidates": 200
+    }
+  },
+  "families": {
+    "dumb500_math": {
+      "prompts": 100,
+      "targets": 68,
+      "coverage": 0.68,
+      "mean_reduction": 0.6333011112304042
+    },
+    "dumb500_chat": {
+      "prompts": 100,
+      "targets": 64,
+      "coverage": 0.64,
+      "mean_reduction": 0.7348976855051098
+    },
+    "gsm8k": {
+      "prompts": 100,
+      "targets": 45,
+      "coverage": 0.45,
+      "mean_reduction": 0.392907339267993
+    }
+  },
+  "overall": {
+    "prompts": 300,
+    "targets": 177,
+    "coverage": 0.59,
+    "mean_reduction": 0.6089195350455039,
+    "p50_reduction": 0.6491228070175439
+  },
+  "config": {
+    "schema_version": 2,
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "n_source": 2,
+    "n_rewrites": 2,
+    "min_reduction": 0.25,
+    "families": {
+      "dumb500_math": 100,
+      "dumb500_chat": 100,
+      "gsm8k": 100
+    },
+    "hidden_rewrite_reasoning": "discarded"
+  }
+}

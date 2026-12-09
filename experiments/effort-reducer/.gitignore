@@ -1,0 +1,44 @@
+# Generated run artifacts. Only the small report files below stay tracked; they are the
+# evidence for the numbers in README.md. The `dir/*` form (not `dir/`) is what lets git
+# re-include a file inside an otherwise ignored directory.
+
+__pycache__/
+cookbook/
+
+target_artifacts_v2/*
+!target_artifacts_v2/target_report.json
+eval_artifacts_v2/*
+!eval_artifacts_v2/report.json
+!eval_artifacts_v2/effort_sweep_report.json
+!eval_artifacts_v2/musr_murder_report.json
+sft_artifacts_v2/*
+!sft_artifacts_v2/run/
+sft_artifacts_v2/run/*
+!sft_artifacts_v2/run/metrics.jsonl
+!sft_artifacts_v2/run/progress.jsonl
+
+target_artifacts_glm53f/*
+!target_artifacts_glm53f/target_report.json
+eval_artifacts_glm53f/*
+!eval_artifacts_glm53f/report.json
+!eval_artifacts_glm53f/effort_sweep_report.json
+!eval_artifacts_glm53f/musr_murder_report.json
+sft_artifacts_glm53f/*
+!sft_artifacts_glm53f/run/
+sft_artifacts_glm53f/run/*
+!sft_artifacts_glm53f/run/metrics.jsonl
+!sft_artifacts_glm53f/run/progress.jsonl
+
+target_artifacts_inkling2s/*
+!target_artifacts_inkling2s/target_report.json
+eval_artifacts_inkling2s/*
+!eval_artifacts_inkling2s/report.json
+!eval_artifacts_inkling2s/musr_murder_report.json
+sft_artifacts_inkling2s/*
+!sft_artifacts_inkling2s/run/
+sft_artifacts_inkling2s/run/*
+!sft_artifacts_inkling2s/run/progress.jsonl
+
+targets_v2.sample.jsonl
+targets_glm53f.sample.jsonl
+targets_inkling2s.sample.jsonl

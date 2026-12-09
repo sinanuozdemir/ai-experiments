@@ -1,0 +1,71 @@
+{
+  "gates": {
+    "dumb500_math": {
+      "parsed": 0.9781553398058253,
+      "answer_correct": 0.9757281553398058,
+      "clean": 0.9781553398058253,
+      "length_pass": 0.8446601941747572,
+      "preservation_pass": 0.6116504854368932,
+      "accepted": 0.6116504854368932,
+      "candidates": 412
+    },
+    "dumb500_chat": {
+      "parsed": 0.9971590909090909,
+      "answer_correct": 0.9943181818181818,
+      "clean": 0.9971590909090909,
+      "length_pass": 0.9545454545454546,
+      "preservation_pass": 0.6903409090909091,
+      "accepted": 0.6903409090909091,
+      "candidates": 352
+    },
+    "gsm8k": {
+      "parsed": 0.992393509127789,
+      "answer_correct": 0.992393509127789,
+      "clean": 0.992393509127789,
+      "length_pass": 0.9888438133874239,
+      "preservation_pass": 0.7865111561866126,
+      "accepted": 0.7865111561866126,
+      "candidates": 1972
+    }
+  },
+  "families": {
+    "dumb500_math": {
+      "prompts": 113,
+      "targets": 86,
+      "coverage": 0.7610619469026548,
+      "mean_reduction": 0.8661731467738668
+    },
+    "dumb500_chat": {
+      "prompts": 117,
+      "targets": 81,
+      "coverage": 0.6923076923076923,
+      "mean_reduction": 0.7495406145001897
+    },
+    "gsm8k": {
+      "prompts": 500,
+      "targets": 480,
+      "coverage": 0.96,
+      "mean_reduction": 0.7555399512740838
+    }
+  },
+  "overall": {
+    "prompts": 730,
+    "targets": 647,
+    "coverage": 0.8863013698630137,
+    "mean_reduction": 0.7694943694105533,
+    "p50_reduction": 0.7796052631578947
+  },
+  "config": {
+    "schema_version": 2,
+    "model": "accounts/fireworks/models/muse-glimmer-30b",
+    "n_source": 4,
+    "n_rewrites": 4,
+    "min_reduction": 0.25,
+    "families": {
+      "dumb500_math": 113,
+      "dumb500_chat": 117,
+      "gsm8k": 500
+    },
+    "hidden_rewrite_reasoning": "discarded"
+  }
+}

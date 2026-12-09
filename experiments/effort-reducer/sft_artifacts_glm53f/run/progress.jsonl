@@ -1,0 +1,49 @@
+{"t": "2026-12-08T01:38:45+00:00", "elapsed_s": 0.0, "event": "run_started", "method": "sft", "base_model": "accounts/fireworks/models/glm-5p3-flash", "run_id": "run", "stop_hint": null, "page_url": "file:///Users/sinan/ai-experiments/experiments/effort-reducer/sft_artifacts_glm53f/run/run.html"}
+{"t": "2026-12-08T01:38:45+00:00", "elapsed_s": 0.0, "event": "session_starting", "base_model": "accounts/fireworks/models/glm-5p3-flash"}
+{"t": "2026-12-08T01:39:06+00:00", "elapsed_s": 21.6, "event": "session_started", "session": "accounts/pyroworks/trainingSessions/ts-4b65a532568c4ce8b4f0094ae9294439", "run": "run-3849abb8013344588c0e34fac724b0e3"}
+{"t": "2026-12-08T01:39:12+00:00", "elapsed_s": 27.3, "event": "training_started", "step": 1, "total_steps": 34}
+{"t": "2026-12-08T01:39:26+00:00", "elapsed_s": 41.0, "event": "step_finished", "step": 1, "total_steps": 34, "loss": 0.891117714897342, "grad_norm": 12.174968719482422}
+{"t": "2026-12-08T01:39:38+00:00", "elapsed_s": 53.4, "event": "step_finished", "step": 2, "total_steps": 34, "loss": 0.8158406918979068, "grad_norm": 12.202255249023438}
+{"t": "2026-12-08T01:39:57+00:00", "elapsed_s": 72.4, "event": "step_finished", "step": 3, "total_steps": 34, "loss": 0.8012984645825654, "grad_norm": 9.943942070007324}
+{"t": "2026-12-08T01:40:25+00:00", "elapsed_s": 100.3, "event": "step_finished", "step": 4, "total_steps": 34, "loss": 0.7343177438027705, "grad_norm": 8.182559967041016}
+{"t": "2026-12-08T01:40:47+00:00", "elapsed_s": 121.9, "event": "step_finished", "step": 5, "total_steps": 34, "loss": 0.6295168063129518, "grad_norm": 8.284781455993652}
+{"t": "2026-12-08T01:41:10+00:00", "elapsed_s": 145.1, "event": "step_finished", "step": 6, "total_steps": 34, "loss": 0.6638072130842547, "grad_norm": 7.2125420570373535}
+{"t": "2026-12-08T01:41:41+00:00", "elapsed_s": 176.2, "event": "step_finished", "step": 7, "total_steps": 34, "loss": 0.6500171149339354, "grad_norm": 7.918091773986816}
+{"t": "2026-12-08T01:42:10+00:00", "elapsed_s": 205.1, "event": "step_finished", "step": 8, "total_steps": 34, "loss": 0.5596838456199399, "grad_norm": 6.162449359893799}
+{"t": "2026-12-08T01:42:41+00:00", "elapsed_s": 235.9, "event": "step_finished", "step": 9, "total_steps": 34, "loss": 0.6254363866876802, "grad_norm": 6.256857395172119}
+{"t": "2026-12-08T01:42:55+00:00", "elapsed_s": 250.6, "event": "step_finished", "step": 10, "total_steps": 34, "loss": 0.6252767100320809, "grad_norm": 6.248159408569336}
+{"t": "2026-12-08T01:43:20+00:00", "elapsed_s": 275.5, "event": "step_finished", "step": 11, "total_steps": 34, "loss": 0.5365534067106374, "grad_norm": 6.834630489349365}
+{"t": "2026-12-08T01:43:52+00:00", "elapsed_s": 307.1, "event": "step_finished", "step": 12, "total_steps": 34, "loss": 0.3362749046189675, "grad_norm": 1.1751129627227783}
+{"t": "2026-12-08T01:43:52+00:00", "elapsed_s": 307.1, "event": "checkpoint_saving", "step": 12}
+{"t": "2026-12-08T01:44:25+00:00", "elapsed_s": 340.4, "event": "checkpoint_saved", "step": 12, "ref": "pyroworks/run-3849abb8013344588c0e34fac724b0e3/step-12"}
+{"t": "2026-12-08T01:44:42+00:00", "elapsed_s": 357.3, "event": "step_finished", "step": 13, "total_steps": 34, "loss": 0.5971123256244419, "grad_norm": 5.430256366729736}
+{"t": "2026-12-08T01:45:14+00:00", "elapsed_s": 388.7, "event": "step_finished", "step": 14, "total_steps": 34, "loss": 0.4149118017290444, "grad_norm": 4.254162311553955}
+{"t": "2026-12-08T01:45:31+00:00", "elapsed_s": 406.6, "event": "step_finished", "step": 15, "total_steps": 34, "loss": 0.5977357032437334, "grad_norm": 4.9215407371521}
+{"t": "2026-12-08T01:45:44+00:00", "elapsed_s": 419.1, "event": "step_finished", "step": 16, "total_steps": 34, "loss": 0.5396768389598813, "grad_norm": 4.667365550994873}
+{"t": "2026-12-08T01:45:52+00:00", "elapsed_s": 427.1, "event": "step_finished", "step": 17, "total_steps": 34, "loss": 0.5568512695649388, "grad_norm": 5.558441162109375}
+{"t": "2026-12-08T01:46:02+00:00", "elapsed_s": 437.2, "event": "step_finished", "step": 18, "total_steps": 34, "loss": 0.43445328070191025, "grad_norm": 4.395298480987549}
+{"t": "2026-12-08T01:46:26+00:00", "elapsed_s": 461.4, "event": "step_finished", "step": 19, "total_steps": 34, "loss": 0.4729892531799625, "grad_norm": 5.548394680023193}
+{"t": "2026-12-08T01:46:39+00:00", "elapsed_s": 474.0, "event": "step_finished", "step": 20, "total_steps": 34, "loss": 0.4489936372039218, "grad_norm": 4.401456356048584}
+{"t": "2026-12-08T01:46:52+00:00", "elapsed_s": 486.9, "event": "step_finished", "step": 21, "total_steps": 34, "loss": 0.30297027080352135, "grad_norm": 5.361851215362549}
+{"t": "2026-12-08T01:47:07+00:00", "elapsed_s": 502.5, "event": "step_finished", "step": 22, "total_steps": 34, "loss": 0.42503887265252116, "grad_norm": 4.936368465423584}
+{"t": "2026-12-08T01:47:23+00:00", "elapsed_s": 518.3, "event": "step_finished", "step": 23, "total_steps": 34, "loss": 0.45461762160498137, "grad_norm": 3.951103448867798}
+{"t": "2026-12-08T01:47:42+00:00", "elapsed_s": 537.6, "event": "step_finished", "step": 24, "total_steps": 34, "loss": 0.9099991883710057, "grad_norm": 2.2769525051116943}
+{"t": "2026-12-08T01:47:42+00:00", "elapsed_s": 537.6, "event": "checkpoint_saving", "step": 24}
+{"t": "2026-12-08T01:48:15+00:00", "elapsed_s": 570.1, "event": "checkpoint_saved", "step": 24, "ref": "pyroworks/run-3849abb8013344588c0e34fac724b0e3/step-24"}
+{"t": "2026-12-08T01:48:35+00:00", "elapsed_s": 589.8, "event": "step_finished", "step": 25, "total_steps": 34, "loss": 0.41640019398630823, "grad_norm": 4.384918212890625}
+{"t": "2026-12-08T01:48:50+00:00", "elapsed_s": 605.3, "event": "step_finished", "step": 26, "total_steps": 34, "loss": 0.4062101961433724, "grad_norm": 4.383329391479492}
+{"t": "2026-12-08T01:49:09+00:00", "elapsed_s": 624.3, "event": "step_finished", "step": 27, "total_steps": 34, "loss": 0.3259687719689586, "grad_norm": 4.129178524017334}
+{"t": "2026-12-08T01:49:28+00:00", "elapsed_s": 642.8, "event": "step_finished", "step": 28, "total_steps": 34, "loss": 0.3114880602033097, "grad_norm": 4.4685282707214355}
+{"t": "2026-12-08T01:49:36+00:00", "elapsed_s": 650.8, "event": "step_finished", "step": 29, "total_steps": 34, "loss": 0.36392988277270805, "grad_norm": 4.091988563537598}
+{"t": "2026-12-08T01:49:54+00:00", "elapsed_s": 669.4, "event": "step_finished", "step": 30, "total_steps": 34, "loss": 0.35359823729750806, "grad_norm": 3.4261679649353027}
+{"t": "2026-12-08T01:50:10+00:00", "elapsed_s": 684.9, "event": "step_finished", "step": 31, "total_steps": 34, "loss": 0.336700735702679, "grad_norm": 4.047257423400879}
+{"t": "2026-12-08T01:50:28+00:00", "elapsed_s": 703.5, "event": "step_finished", "step": 32, "total_steps": 34, "loss": 0.30453080019541967, "grad_norm": 4.623931407928467}
+{"t": "2026-12-08T01:50:37+00:00", "elapsed_s": 712.1, "event": "step_finished", "step": 33, "total_steps": 34, "loss": 0.2834092527462979, "grad_norm": 3.9411122798919678}
+{"t": "2026-12-08T01:50:52+00:00", "elapsed_s": 727.3, "event": "step_finished", "step": 34, "total_steps": 34, "loss": 0.27146989455569165, "grad_norm": 4.720118045806885}
+{"t": "2026-12-08T01:51:08+00:00", "elapsed_s": 742.7, "event": "step_finished", "step": 35, "total_steps": 34, "loss": 0.2731764856236367, "grad_norm": 4.154472827911377}
+{"t": "2026-12-08T01:51:15+00:00", "elapsed_s": 750.5, "event": "step_finished", "step": 36, "total_steps": 34, "loss": 0.13811552421662565, "grad_norm": 0.8903692960739136}
+{"t": "2026-12-08T01:51:15+00:00", "elapsed_s": 750.5, "event": "checkpoint_saving", "step": 36}
+{"t": "2026-12-08T01:51:43+00:00", "elapsed_s": 777.8, "event": "checkpoint_saved", "step": 36, "ref": "pyroworks/run-3849abb8013344588c0e34fac724b0e3/step-36"}
+{"t": "2026-12-08T01:51:43+00:00", "elapsed_s": 777.8, "event": "promoting", "model": "glm53f-effort-reducer-d0ba36"}
+{"t": "2026-12-08T01:52:13+00:00", "elapsed_s": 807.7, "event": "promoted", "model": "glm53f-effort-reducer-d0ba36"}
+{"t": "2026-12-08T01:52:13+00:00", "elapsed_s": 807.7, "event": "run_finished", "duration_s": 807.7, "steps": 36, "final_loss": 0.13811552421662565, "final_reward": null, "model": "glm53f-effort-reducer-d0ba36", "accuracy": null, "session": "accounts/pyroworks/trainingSessions/ts-4b65a532568c4ce8b4f0094ae9294439", "cost": null}
