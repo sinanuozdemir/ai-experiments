@@ -8,7 +8,7 @@ Three public LoRA adapters hosted on [Fireworks Specialized Model Inference (SMI
 | **E-vasion** | `accounts/fireworks/models/glm53-flash-evasion` | Lipogrammatic writing without the letter `e` | 12.6 -> 0.0 `e`/`E` per 100 letters (0 in 192 letters) |
 | **Taste** | `accounts/fireworks/models/glm53-flash-taste` | Front-end web UI design | 960 -> 3,627 output tokens; adds drafting grid, animated SVG pavilion, responsive layout |
 
-Full code, prompts, and cached outputs live in [`smi_public_adapters.ipynb`](smi_public_adapters.ipynb).
+Full code, prompts, and cached outputs live in [`smi_public_adapters.ipynb`](smi_public_adapters.ipynb) (all six calls cost roughly $0.003 total at Standard rates).
 
 ## Caveman: backup failure triage
 
@@ -35,18 +35,3 @@ It held zero `e` at the cost of length (54 words, two sentences) and spelling (`
 Prompt: standalone HTML + inline CSS hero section for an independent architecture studio named *Form & Field*, with no external dependencies.
 
 ![Base vs Taste rendered HTML hero pages](figures/taste_hero_comparison.png)
-
-## Run it
-
-```bash
-# repo root .env needs FIREWORKS_API_KEY
-jupyter notebook experiments/smi-public-adapters/smi_public_adapters.ipynb
-```
-
-All six calls cost roughly $0.003 total at Standard rates and cache to `runs/public_adapters_cache.json`.
-
-## Caveats
-
-- **Single-prompt vibe checks, not benchmarks.** Each adapter was tested on one prompt matched to its specialty at `reasoning_effort="low"`.
-- **Undocumented endpoints.** Only `glm5p3-flash-us-caveman-lora` is listed in Fireworks' public SMI docs; `glm53-flash-evasion` and `glm53-flash-taste` are live on `/inference/v1/chat/completions` as of Dec 9, 2026, and could change or be retired without notice.
-- **Control-plane metadata returns 404.** Calling `fw.models.get(..., account_id="fireworks")` returns 404 for all three public adapters; call them directly on `/inference/v1/chat/completions`.
