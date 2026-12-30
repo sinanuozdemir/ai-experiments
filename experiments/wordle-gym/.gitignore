@@ -1,0 +1,14 @@
+# Game logs are local: regenerate them with 01_benchmark.ipynb (results/benchmark.csv holds the numbers)
+/bench/
+/bench_common/
+/bench_32k/
+/.ipynb_checkpoints/
+.DS_Store
+/replays/
+__pycache__/
+# GLM training is not part of this write-up yet
+/runs/
+/03_grpo_glm53flash.ipynb
+/04_monitor.ipynb
+# Chart drawn by figures.openers(), not shown in the README
+/figures/openers_bars.png
