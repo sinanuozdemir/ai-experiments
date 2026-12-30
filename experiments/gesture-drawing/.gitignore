@@ -5,7 +5,7 @@
 # Charts the notebooks write; only the ones the README shows are committed
 /figures/*
 !/figures/pass_curves_test_compare_gesture-small-kimi-t5-v1.png
-!/figures/before_after_val-female-03.png
+!/figures/before_after_val-female-03.gif
 !/figures/loss_gesture-small-kimi-t5-v1.png
 
 /.ipynb_checkpoints/

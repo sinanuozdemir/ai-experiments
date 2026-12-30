@@ -20,7 +20,7 @@ Paired by pose, SFT minus the stronger base setting: +0.16 at ≥ 4 (90% CI +0.0
 
 A validation pose with a large gap, hand-picked (the lowest-scoring base drawing and the highest-scoring SFT and Kimi drawings for that pose). Averaged over all drawings of this pose, the gap is smaller: base 4.4 / 7.0 / 5.1 / 5.2, SFT 5.9 / 8.0 / 6.7 / 6.4, Kimi 6.0 / 8.5 / 6.8 / 5.8.
 
-![base vs SFT vs teacher on one pose](figures/before_after_val-female-03.png)
+![base vs SFT vs teacher drawing the same pose, stroke by stroke](figures/before_after_val-female-03.gif)
 
 ## Method
 
