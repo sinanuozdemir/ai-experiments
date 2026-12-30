@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gesture drawing pass curves</title>
+<meta name="claude:search" content="Results page for an experiment teaching a small language model to make charcoal gesture drawings of human figures by writing stroke code. It shows pass@k and pass^k curves at several judge-score thresholds and a gallery of every drawing with its rubric scores, the judge's note and the code that drew it. Compares the base model with stronger candidate teacher models. Dark page with line charts and a grid of drawing cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#241629;--line:#3a2a40;--ink:#fff;--mut:#b8a9c4;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+h1{font:300 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:40px 0 14px;max-width:20ch}
+h2{font:500 26px/1.15 "Inter Tight",Inter,sans-serif;margin:56px 0 6px}
+.lede{color:var(--mut);max-width:68ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 8px}
+.fig{border-top:2px solid var(--line);padding-top:10px}
+.fig b{display:block;font:300 40px/1.1 "Inter Tight",Inter,sans-serif}
+.fig.hot b{color:var(--rose)}
+.fig span{color:var(--mut);font-size:14px}
+.chart{background:var(--panel);border-radius:10px;padding:16px 16px 10px;margin-top:16px}
+.chart h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.chart p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+svg.lines{width:100%;height:340px;display:block}
+.legend{font-size:13px;color:var(--mut);display:grid;gap:4px;padding-top:8px}
+.legend i{display:inline-block;width:26px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:8px}
+.legend i.d{border-top-style:dashed}
+@media(max-width:700px){.plot{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.runstats{display:flex;flex-wrap:wrap;gap:18px;color:var(--mut);font-size:14px;margin:10px 0 4px}
+.runstats b{color:var(--ink);font-weight:600}
+.pose{margin-top:30px}
+.pose h4{margin:0;font-size:16px}.pose h4 span{color:var(--mut);font-weight:400;margin-left:8px;font-size:14px}
+.pose .desc{color:var(--mut);margin:2px 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background-color:#f2ede2;background-repeat:no-repeat;cursor:zoom-in}
+.fail{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;color:var(--rose);font-weight:600;background:repeating-linear-gradient(45deg,#241629 0 10px,#2b1a30 10px 20px)}
+.fail code{font-weight:400;font-size:13px;color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
+.body{padding:10px 12px 12px;font-size:14px}
+.meta{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:13px}
+.chip b{font-variant-numeric:tabular-nums}
+.c1 b{color:#ff7a7a}.c2 b{color:#f3c969}.c3 b{color:#8fe3b0}
+.keep{display:inline-block;margin-top:4px;font-size:12px;border-radius:4px;padding:1px 7px;background:var(--rose);color:#1a0f1f;font-weight:600}
+.drop{display:inline-block;margin-top:4px;font-size:12px;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--mut)}
+.thr{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.thr th,.thr td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.thr th{color:var(--mut);font-weight:500}
+.thr tr.sel td{color:var(--rose)}
+.thr .barc{width:45%}.thr .bar1{height:10px;border-radius:3px;background:var(--dusk)}.thr tr.sel .bar1{background:var(--rose)}
+.note{margin:4px 0}.miss{color:var(--rose);font-size:13px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:13px;min-height:28px}
+pre{font-size:12px;max-height:320px;background:var(--bg);padding:8px;border-radius:6px}
+#zoom{position:fixed;inset:0;background:rgba(10,5,12,.9);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom div{width:min(92vw,92vh);aspect-ratio:1;background-repeat:no-repeat;border-radius:6px}
+.foot{color:var(--mut);font-size:14px;margin-top:48px;max-width:70ch}
+.loading{color:var(--mut);margin:20px 0}
+.replay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.replay{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:1;background:#f2ede2;border-radius:8px;overflow:hidden;background-repeat:no-repeat}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctl input[type=range]{flex:1 1 180px;accent-color:var(--rose);min-height:44px}
+.ctl label{color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center}
+.ctl input[type=checkbox]{accent-color:var(--rose);width:18px;height:18px}
+.now{font-size:15px;margin-top:8px;min-height:24px}.now b{color:var(--rose)}
+.code{height:min(70vh,620px);overflow:auto;background:var(--bg);border-radius:8px;padding:8px 0;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:820px){.code{height:280px}}
+.code div{padding:0 12px;white-space:pre;cursor:pointer}
+.code div.fut{opacity:.38}.code div.cur{background:var(--rose);color:#1a0f1f}
+.code div .n{display:inline-block;width:3.2em;color:var(--dusk);text-align:right;margin-right:10px}
+.code div.cur .n{color:#1a0f1f}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.ba{grid-template-columns:1fr}}
+.ba .paper{background:#f2ede2;border-radius:8px;overflow:hidden}.ba .paper .stage{border-radius:0}.ba h4{margin:0;padding:16px 12px 4px;text-align:center;font:italic 400 20px/1.3 "Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#2b2026;letter-spacing:.01em}.ba .side.after h4{color:#a3154c}.ba .side.teacher h4{color:#5b4a66}
+.ba .sc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ba .stage .sc{position:absolute;left:8px;bottom:8px;right:8px;margin:0;gap:5px}.ba .sc span{background:rgba(26,15,31,.82);color:#f3e9f0;border-radius:5px;padding:2px 6px;font-size:11.5px}.ba .sc b{font-size:13px}
+.ba .ln{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);margin-top:8px;min-height:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ba .avg{color:var(--mut);font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Kimi K3.1 Pro clears the anatomy ceiling that base Inkling 2 Mini can't</h1>
+<p class="lede">A small model writes code that draws a charcoal gesture figure, one line per stroke, on a 100 × 100 grid. Claude Sonnet 5.6 scores every drawing from 1 to 10 on anatomy, pose match, gesture and whether it looks human-made. A drawing passes at threshold t only if all four scores are at least t; code that doesn't compile fails. This replicates the setup of <a href="https://madpanch.com/work/gesture-drawing/" style="color:var(--rose)">A Sketchy Teacher</a> before any training.</p>
+<div class="figs" id="figs"></div>
+
+<section class="chart" id="ba-sec" hidden>
+  <h3>Before and after SFT, next to the teacher: the same pose, drawn three ways</h3>
+  <p id="ba-sub"></p>
+  <div class="ba" id="ba-grid"></div>
+  <div class="ctl">
+    <button id="ba-play" aria-label="Play both">Play</button>
+    <input type="range" id="ba-scrub" min="0" max="1000" value="0" aria-label="Progress through both drawings">
+    <select id="ba-speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+  <p class="avg" id="ba-foot"></p>
+</section>
+
+<section class="chart" id="replay-sec">
+  <h3 id="rp-title">One drawing, stroke by stroke</h3>
+  <div class="seg" id="rpsel" role="group" aria-label="Which drawing"></div>
+  <p id="rp-sub"></p>
+  <div class="replay">
+    <div>
+      <div class="stage" id="rp-stage" role="img" aria-label="The drawing as built up to the current step"><svg id="rp-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+      <div class="ctl">
+        <button id="rp-play" aria-label="Play">Play</button>
+        <button id="rp-prev" aria-label="Previous step">◀</button>
+        <button id="rp-next" aria-label="Next step">▶</button>
+        <input type="range" id="rp-scrub" min="0" value="0" aria-label="Step">
+        <select id="rp-speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+      <div class="ctl">
+        <label><input type="checkbox" id="rp-joints" checked> Joint anchors</label>
+        <label><input type="checkbox" id="rp-hl" checked> Outline the current stroke</label>
+      </div>
+      <div class="now" id="rp-now"></div>
+    </div>
+    <div class="code" id="rp-code" aria-label="The code, one call per line"></div>
+  </div>
+</section>
+
+<section class="chart">
+  <h3>Base models on the test set: they can draw a decent figure, but not reliably</h3>
+  <p id="base-sub">Solid pass@k: at least one of k samples passes. Dashed pass^k: all k pass.</p>
+  <div class="seg" id="bsel" role="group" aria-label="Model"></div>
+  <div class="plot"><svg class="lines" id="base-svg" role="img" aria-label="pass@k and pass^k by k for a base model"></svg><div class="legend" id="base-leg"></div></div>
+</section>
+
+<section class="chart" id="cmp-sec">
+  <h3>Inkling 2 Small vs. Inkling 2 Mini on the test set</h3>
+  <p>24 test poses × 16 samples each. Small is the student we fine-tune, since Fireworks can't train Mini. Solid pass@k, dashed pass^k.</p>
+  <div class="seg" id="csel" role="group" aria-label="Threshold"></div>
+  <div class="plot"><svg class="lines" id="cmp-svg" role="img" aria-label="pass@k and pass^k by k, Small vs Mini"></svg><div class="legend" id="cmp-leg"></div></div>
+</section>
+
+<section class="chart">
+  <h3>Teacher candidates on the validation poses</h3>
+  <p>Same harness and judge, 12 poses × 4 samples. Solid pass@k, dashed pass^k.</p>
+  <div class="seg" id="tsel" role="group" aria-label="Threshold"></div>
+  <div class="plot"><svg class="lines" id="teach-svg" role="img" aria-label="pass@k and pass^k by k for teacher models"></svg><div class="legend" id="teach-leg"></div></div>
+</section>
+
+<section class="chart" id="sft-sec" hidden>
+  <h3 id="sft-title">After SFT: Inkling 2 Small on the validation poses</h3>
+  <p id="sft-sub">Same 12 validation poses, harness and judge. Solid pass@k, dashed pass^k.</p>
+  <div class="seg" id="ssel" role="group" aria-label="Threshold"></div>
+  <div class="plot" id="sft-plot"><svg class="lines" id="sft-svg" role="img" aria-label="pass@k and pass^k by k, before and after SFT"></svg><div class="legend" id="sft-leg"></div></div>
+  <div id="sft-loss"></div>
+</section>
+
+<section class="chart" id="td-sec" hidden>
+  <h3 id="td-title">The teacher data</h3>
+  <p id="td-sub"></p>
+  <div class="figs" id="td-figs"></div>
+  <table class="thr" id="td-thr" aria-label="Drawings kept at each threshold"></table>
+  <p id="td-foot" style="color:var(--mut);font-size:14px;margin-top:10px"></p>
+</section>
+
+<h2>Every drawing</h2>
+<p class="lede">Scores in order: anatomy, pose match, gesture, human-made. Select a drawing to enlarge it. Each card has the code that drew it.</p>
+<div class="bar"><div class="seg" id="runsel" role="group" aria-label="Run"></div>
+<label>Sort poses <select id="sort"><option value="id">by name</option><option value="hi">best first</option><option value="lo">worst first</option></select></label></div>
+<div class="runstats" id="runstats"></div>
+<div id="gallery"><p class="loading" id="loading">Loading drawings…</p></div>
+
+<p class="foot">Base students: Inkling 2 Mini and Inkling 2 Small on Fireworks, reasoning effort low unless marked. On base Inkling 2 Small, effort low gives about 40 hidden reasoning tokens and effort none (despite its name) about 3,500; the SFT model gives 0 at either setting. temperature 1.0, one shot. Teachers: reasoning effort medium. Judge: Claude Sonnet 5.6, effort low, structured output. The test set has 24 poses and is reported only once per stage; every choice is made on the 12 validation poses. pass@k = 1 − C(n−c,k)/C(n,k), pass^k = C(c,k)/C(n,k), averaged over poses.</p>
+</main>
+<div id="zoom"><div></div></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAB = ['Anatomy','Pose','Gesture','Human-made'];
+const TCOL = {3:'#8f7aa8',4:'#c9a0ff',5:'#ff8fa3',6:'#ffd36e'};
+const MCOL = ['#ff8fa3','#ffd36e','#7cc7ff','#8fe3b0','#b8a9c4'];
+let D, run = 0, thr = 5, bsel = 0, cthr = 4, sthr = 5;
+
+function lines(svg, series, maxK) {
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, L = 42, R = 44, T = 10, B = 44;
+    const x = k => L + (k - 1) / Math.max(1, maxK - 1) * (W - L - R);
+    const y = v => T + (1 - v) * (H - T - B);
+    let g = '';
+    for (const v of [0, .2, .4, .6, .8, 1]) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#3a2a40"/><text x="${L-8}" y="${y(v)+4}" fill="#b8a9c4" font-size="12" text-anchor="end">${v.toFixed(1)}</text>`;
+    const step = maxK > 8 ? (W < 500 ? 3 : 1) : 1;
+    for (let k = 1; k <= maxK; k += step) g += `<text x="${x(k)}" y="${H-24}" fill="#b8a9c4" font-size="12" text-anchor="middle">${k}</text>`;
+    g += `<text x="${(L+W-R)/2}" y="${H-3}" fill="#b8a9c4" font-size="12" text-anchor="middle">k (samples per pose)</text>`;
+    const ends = [];
+    for (const s of series) {
+      const pts = s.ys.map((v, i) => [x(i + 1), y(v)]);
+      g += `<polyline fill="none" stroke="${s.c}" stroke-width="2.4" ${s.dash ? 'stroke-dasharray="6 5"' : ''} points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+      if (maxK <= 16) for (const [px, py] of pts) g += `<circle cx="${px}" cy="${py}" r="3" fill="${s.dash ? '#1a0f1f' : s.c}" stroke="${s.c}" stroke-width="1.5"/>`;
+      ends.push({y: pts.at(-1)[1], v: s.ys.at(-1), c: s.c});
+    }
+    const seen = new Set(), uniq = ends.filter(e => { const key = e.v.toFixed(2) + Math.round(e.y); if (seen.has(key)) return false; seen.add(key); return true; });
+    uniq.sort((a, b) => b.y - a.y);
+    let last = 1e9;
+    for (const e of uniq) { const yy = Math.min(e.y, last - 13); last = yy; g += `<text x="${W-R+6}" y="${yy+4}" fill="${e.c}" font-size="12">${e.v.toFixed(2)}</text>`; }
+    svg.innerHTML = g;
+  };
+  draw();
+  if (svg._ro) svg._ro.disconnect();
+  svg._ro = new ResizeObserver(draw); svg._ro.observe(svg);
+}
+const leg = items => items.map(([c, dash, t]) => `<div><i class="${dash ? 'd' : ''}" style="border-color:${c}"></i>${esc(t)}</div>`).join('');
+
+function baseChart() {
+  const b = D.test_curves[bsel], ks = Object.keys(b.at).length, ser = [], lg = [];
+  for (const t of [3, 4, 5, 6]) {
+    const at = [], pw = [];
+    for (let k = 1; k <= ks; k++) { at.push(b.at[k][t-1]); pw.push(b.pow[k][t-1]); }
+    ser.push({c: TCOL[t], ys: at}, {c: TCOL[t], ys: pw, dash: 1});
+    lg.push([TCOL[t], 0, `≥ ${t} pass@k`], [TCOL[t], 1, `≥ ${t} pass^k`]);
+  }
+  $('base-sub').textContent = `${b.label}: ${b.n_poses} test poses × ${b.n} samples, all four criteria ≥ threshold. Solid pass@k: at least one of k passes. Dashed pass^k: all k pass.`;
+  lines($('base-svg'), ser, ks); $('base-leg').innerHTML = leg(lg);
+  $('bsel').querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i === bsel));
+}
+function cmpChart() {
+  const ser = [], lg = [], CC = ['#7cc7ff', '#b8a9c4'];
+  let ks = 1;
+  D.test_curves.forEach((m, i) => {
+    ks = Object.keys(m.at).length; const at = [], pw = [];
+    for (let k = 1; k <= ks; k++) { at.push(m.at[k][cthr-1]); pw.push(m.pow[k][cthr-1]); }
+    ser.push({c: CC[i % 2], ys: at}, {c: CC[i % 2], ys: pw, dash: 1});
+    lg.push([CC[i % 2], 0, `${m.label} pass@k`], [CC[i % 2], 1, `${m.label} pass^k`]);
+  });
+  lines($('cmp-svg'), ser, ks); $('cmp-leg').innerHTML = leg(lg);
+  $('csel').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.t === cthr));
+}
+function teachChart() {
+  const ser = [], lg = [];
+  D.teacher_curves.forEach((m, i) => {
+    const ks = Object.keys(m.at).length, at = [], pw = [];
+    for (let k = 1; k <= ks; k++) { at.push(m.at[k][thr-1]); pw.push(m.pow[k][thr-1]); }
+    ser.push({c: MCOL[i], ys: at}, {c: MCOL[i], ys: pw, dash: 1});
+    lg.push([MCOL[i], 0, `${m.label} pass@k`], [MCOL[i], 1, `${m.label} pass^k`]);
+  });
+  lines($('teach-svg'), ser, Object.keys(D.teacher_curves[0].at).length); $('teach-leg').innerHTML = leg(lg);
+  $('tsel').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === thr));
+}
+function sftChart() {
+  const L = D.sft_curves || [], S = D.sft_loss;
+  const has = L.some(m => m.label.includes('SFT'));
+  if (!has && !S) return;
+  $('sft-sec').hidden = false;
+  if (!has) {
+    $('sft-title').textContent = 'SFT: Inkling 2 Small, training finished';
+    $('sft-sub').textContent = 'The adapter trained; its validation run has not happened yet, so only the loss is shown.';
+    $('ssel').style.display = 'none'; $('sft-plot').style.display = 'none';
+  } else {
+  const ser = [], lg = [], K = Math.max(...L.map(m => Object.keys(m.at).length));
+  L.forEach((m, i) => {
+    const ks = Object.keys(m.at).length, at = [], pw = [];
+    for (let k = 1; k <= ks; k++) { at.push(m.at[k][sthr-1]); pw.push(m.pow[k][sthr-1]); }
+    ser.push({c: MCOL[i], ys: at}, {c: MCOL[i], ys: pw, dash: 1});
+    lg.push([MCOL[i], 0, `${m.label} pass@k`], [MCOL[i], 1, `${m.label} pass^k`]);
+  });
+  lines($('sft-svg'), ser, K); $('sft-leg').innerHTML = leg(lg);
+  $('ssel').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === sthr));
+  }
+  if (S) $('sft-loss').innerHTML = `<h3 style="margin-top:22px">Training loss</h3><p>LoRA rank 32, 4 epochs over 802 rows, trained without reasoning. ` +
+    `Loss per token went from ${S.first.toFixed(3)} to ${S.last.toFixed(3)} over ${S.steps} steps` +
+    (S.eval.length ? `; held-out loss ${S.eval.map(e => e.loss.toFixed(3)).join(' → ')}.` : '.') +
+    ` The held-out rows come from 4 actions never trained on.</p><img src="${S.img}" alt="Training and held-out loss by step" style="width:100%;border-radius:8px">`;
+}
+function teacherData() {
+  const T = D.teacher_data; if (!T) return;
+  $('td-sec').hidden = false;
+  $('td-title').textContent = `The teacher data: ${T.n} Kimi drawings of ${T.n_prompts} training prompts, ${T.kept} kept`;
+  $('td-sub').textContent = `Kimi K3.1 Pro drew each of the ${T.n_prompts} training prompts ${T.samples} times (reasoning effort medium). ` +
+    `The same Sonnet judge scored every drawing, and a drawing is kept for fine-tuning only if all four scores are at least ${T.keep_t}. ` +
+    `Each kept drawing is also mirrored left to right, with left and right swapped in the prompt and joint names.`;
+  const pct = v => `${Math.round(v * 100)}%`;
+  $('td-figs').innerHTML = [
+    [`${T.kept} / ${T.n}`, `drawings kept (all four scores ≥ ${T.keep_t})`, 1],
+    [`${T.train_rows}`, `training rows after mirroring, + ${T.eval_rows} held out (${T.eval_actions} actions)`, 1],
+    [pct(T.compile), `of drawings compiled`, 0],
+    [pct(T.missing), `missing a body part`, 0],
+    [`${(T.tokens / 1000).toFixed(1)}k`, `output tokens per drawing, thinking included`, 0],
+  ].map(([v, l, h]) => `<div class="fig ${h ? 'hot' : ''}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('td-thr').innerHTML = `<thead><tr><th>All four scores at least</th><th>Drawings kept</th><th class="barc"></th><th>Prompts with at least one</th></tr></thead><tbody>` +
+    T.thresholds.map(r => `<tr class="${r.t === T.keep_t ? 'sel' : ''}"><td>${r.t}${r.t === T.keep_t ? ' (used)' : ''}</td><td>${r.kept} (${pct(r.kept / T.n)})</td>` +
+      `<td class="barc"><div class="bar1" style="width:${r.kept / T.n * 100}%"></div></td><td>${r.prompts} / ${T.n_prompts}</td></tr>`).join('') + `</tbody>`;
+  $('td-foot').textContent = `Mean scores over all ${T.n} drawings: ` + D.criteria.map((c, i) => `${LAB[i]} ${T.means[c].toFixed(1)}`).join(', ') +
+    `. The gallery below has a random sample of the prompts; each card says whether that drawing went into the training set.`;
+}
+function figs() {
+  const kimi = D.teacher_curves.find(t => t.run === 'val-teacher-kimi-k3p1-pro');
+  const base = D.runs.find(r => r.id === 'val-base-mini'), km = D.runs.find(r => r.id === 'val-teacher-kimi-k3p1-pro');
+  const f = [];
+  for (const b of D.test_curves) {
+    const ks = Object.keys(b.at).length, name = b.label.replace(' (base)', ' base');
+    f.push([`${b.at[1][4].toFixed(2)} → ${b.at[ks][4].toFixed(2)}`, `${name}, test: all ≥ 5, pass@1 → pass@${ks}`, 0]);
+  }
+  const sv = (D.sft_curves || []).find(m => m.label === 'Inkling 2 Small + SFT (0 reasoning tokens)'), bv = (D.sft_curves || []).find(m => m.label === 'Inkling 2 Small base, effort none (~3.5k reasoning tokens)');
+  if (sv && bv) f.unshift([`${bv.at[1][4].toFixed(2)} → ${sv.at[1][4].toFixed(2)}`, `Inkling 2 Small, val: all ≥ 5 at pass@1, base (effort none, the better base setting) → after SFT`, 1]);
+  f.push(
+    [kimi.at[1][4].toFixed(2), `Kimi, val: all ≥ 5 at pass@1`, 1],
+    [`${Math.round(km.summary.missing*100)}%`, `Kimi drawings missing a body part (base Mini ${Math.round(base.summary.missing*100)}%)`, 1]);
+  $('figs').innerHTML = f.map(([v, l, h]) => `<div class="fig ${h ? 'hot' : ''}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+}
+const cls = v => v <= 3 ? 'c1' : v <= 6 ? 'c2' : 'c3';
+function gallery() {
+  const r = D.runs[run], n = r.n, mode = $('sort').value;
+  const avg = p => { const s = p.samples.filter(x => x.s); return s.length ? s.reduce((a, x) => a + x.s.reduce((u, v) => u + v, 0), 0) / s.length / 4 : 0; };
+  const poses = [...r.poses].sort((a, b) => mode === 'id' ? a.id.localeCompare(b.id) : mode === 'hi' ? avg(b) - avg(a) : avg(a) - avg(b));
+  const sm = r.summary;
+  $('runstats').innerHTML = `<span>${esc(r.label)}, ${esc(r.split)} poses</span><span>compiled <b>${Math.round(sm.compile*100)}%</b></span>` +
+    D.criteria.map((c, i) => `<span>${LAB[i]} <b>${sm[c].toFixed(1)}</b></span>`).join('') + `<span>missing a part <b>${Math.round(sm.missing*100)}%</b></span>`;
+  $('gallery').innerHTML = poses.map(p => `<section class="pose"><h4>${esc(p.id)}<span>avg ${avg(p).toFixed(1)}</span></h4><p class="desc">${esc(p.desc)}</p><div class="grid">` +
+    p.samples.map(x => {
+      const pos = n > 1 ? x.k / (n - 1) * 100 : 0;
+      const pic = x.ok && p.img ? `<div class="pic" role="button" tabindex="0" aria-label="Enlarge drawing" data-img="${esc(p.img)}" data-pos="${pos}" style="background-image:url('${esc(p.img)}');background-size:${n*100}% 100%;background-position:${pos}% 0"></div>`
+        : `<div class="fail">did not compile<code>${esc(x.err)}</code></div>`;
+      const chips = x.s ? x.s.map((v, i) => `<span class="chip ${cls(v)}">${LAB[i]} <b>${v}</b></span>`).join('') : '';
+      return `<div class="card">${pic}<div class="body"><div class="meta">sample ${x.k} · ${x.strokes} strokes · ${x.tok ?? '?'} tokens</div><div class="chips">${chips}</div>` +
+        (x.note ? `<p class="note">${esc(x.note)}</p>` : '') + (x.miss.length ? `<div class="miss">Missing: ${esc(x.miss.join(', '))}</div>` : '') +
+        (r.split === 'train' ? (x.keep ? `<span class="keep">kept for training</span>` : `<span class="drop">not kept</span>`) : '') +
+        `<details><summary>Code</summary><pre>${esc(x.code)}</pre></details></div></div>`;
+    }).join('') + `</div></section>`).join('');
+  $('runsel').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === run));
+}
+function beforeAfter() {
+  const B = D.before_after; if (!B) return;
+  $('ba-sec').hidden = false;
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  $('ba-sub').innerHTML = `Validation pose ${esc(B.pose)}: ${esc(B.desc)} The base model runs at reasoning effort none, its better setting (~3,500 hidden reasoning tokens); the SFT model uses none. All three play over the same time, so the one with more strokes moves faster. Each side shows the step it is on.`;
+  $('ba-grid').innerHTML = B.sides.map((s, i) => `<div class="side ${['before', 'after', 'teacher'][i]}"><div class="paper"><h4>${esc(s.label).replace(': ', ':<br>')}</h4>
+    <div class="stage" id="ba-st${i}" role="img" aria-label="${esc(s.label)} drawing, built up stroke by stroke"><svg id="ba-sv${i}" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div class="sc">${s.scores.map((v, k) => `<span>${LAB[k]} <b>${v}</b></span>`).join('')}<span>total <b>${sum(s.scores)}</b>/40</span></div></div></div>
+    <div class="ln" id="ba-ln${i}"></div>
+    <div class="avg">${s.frames} strokes, ${s.steps.length - s.frames} joint anchors. Judge: “${esc(s.note)}”</div></div>`).join('');
+  const [b, a, k] = B.sides;
+  if (b.pose_avg && a.pose_avg) $('ba-foot').textContent = `Picked for a large gap: this is the lowest-scoring base drawing and the highest-scoring SFT drawing of ${b.pose_n} each on this pose` + (k ? `, and Kimi's highest-scoring of ${k.pose_n}` : '') + `. ` +
+    `Averages over all of them (${LAB.join(' / ')}): base ${b.pose_avg.join(' / ')}, SFT ${a.pose_avg.join(' / ')}` + (k && k.pose_avg ? `, Kimi ${k.pose_avg.join(' / ')}` : '') + `. The base-to-SFT gap is real on average, just smaller.`;
+  const scrub = $('ba-scrub'); let p = 0, timer = null;
+  function draw(i, s, frac) {
+    const S = s.steps, cur = Math.min(S.length - 1, Math.floor(frac * S.length) - 1), st = $(`ba-st${i}`);
+    let f = -1; for (let j = cur; j >= 0; j--) if (S[j].frame !== undefined) { f = S[j].frame; break; }
+    if (f < 0) st.style.backgroundImage = 'none';
+    else { st.style.backgroundImage = `url('${s.img}')`; st.style.backgroundSize = `${s.cols * 100}% ${s.rows * 100}%`;
+      st.style.backgroundPosition = `${s.cols > 1 ? (f % s.cols) / (s.cols - 1) * 100 : 0}% ${s.rows > 1 ? Math.floor(f / s.cols) / (s.rows - 1) * 100 : 0}%`; }
+    let g = '';
+    for (let j = 0; j <= cur; j++) if (S[j].joint) g += `<circle cx="${S[j].xy[0]}" cy="${S[j].xy[1]}" r="0.9" fill="#8f7aa8" opacity="${f < 0 ? 0.95 : 0.5}"/>`;
+    const c = S[cur];
+    if (c && c.pts) g += `<polyline points="${c.pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#c2185b" vector-effect="non-scaling-stroke" style="stroke-width:2.5px" opacity="0.85"/>`;
+    $(`ba-sv${i}`).innerHTML = g;
+    $(`ba-ln${i}`).textContent = cur < 0 ? 'Press Play.' : `${cur + 1}/${S.length}  ${c.code}`;
+  }
+  function show(x) { p = Math.max(0, Math.min(1, x)); scrub.value = Math.round(p * 1000); B.sides.forEach((s, i) => draw(i, s, p)); }
+  function stop() { clearTimeout(timer); timer = null; $('ba-play').textContent = 'Play'; }
+  const DUR = 26000;
+  function tick() { if (p >= 1) return stop(); show(p + 60 * +$('ba-speed').value / DUR); timer = setTimeout(tick, 60); }
+  $('ba-play').addEventListener('click', () => { if (timer) return stop(); if (p >= 1) show(0); $('ba-play').textContent = 'Pause'; tick(); });
+  scrub.addEventListener('input', () => { stop(); show(+scrub.value / 1000); });
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); if (p === 0) $('ba-play').click(); } }, {threshold: 0.5});
+    io.observe($('ba-sec'));
+  }
+}
+function replay() {
+  const L = D.replays || (D.replay ? [D.replay] : []);
+  if (!L.length) { $('replay-sec').hidden = true; return; }
+  const stage = $('rp-stage'), svg = $('rp-svg'), code = $('rp-code'), scrub = $('rp-scrub');
+  let R, S, N, rows, cur = -1, timer = null;
+  const frameAt = i => { for (let j = i; j >= 0; j--) if (S[j].frame !== undefined) return S[j].frame; return -1; };
+  function show(i) {
+    cur = Math.max(-1, Math.min(N - 1, i)); scrub.value = Math.max(0, cur);
+    const f = frameAt(cur);
+    if (f < 0) stage.style.backgroundImage = 'none';
+    else { stage.style.backgroundImage = `url('${R.img}')`;
+      stage.style.backgroundPosition = `${R.cols > 1 ? (f % R.cols) / (R.cols - 1) * 100 : 0}% ${R.rows > 1 ? Math.floor(f / R.cols) / (R.rows - 1) * 100 : 0}%`; }
+    let g = '';
+    if ($('rp-joints').checked) for (let j = 0; j <= cur; j++) if (S[j].joint) { const [x, y] = S[j].xy, last = j === cur;
+      g += `<circle cx="${x}" cy="${y}" r="${last ? 1.6 : 0.9}" fill="${last ? '#c2185b' : '#8f7aa8'}" opacity="${f < 0 || last ? 0.95 : 0.55}"><title>${esc(S[j].joint)}</title></circle>`; }
+    const s = S[cur];
+    if (s && s.pts && $('rp-hl').checked) g += `<polyline points="${s.pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#c2185b" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" vector-effect="non-scaling-stroke" style="stroke-width:2.5px"/>`;
+    svg.innerHTML = g;
+    rows.forEach((r, j) => r.className = j === cur ? 'cur' : j > cur ? 'fut' : '');
+    if (cur >= 0) { const el = rows[cur]; code.scrollTop = el.offsetTop - code.clientHeight / 2; }
+    $('rp-now').innerHTML = cur < 0 ? 'Press Play to watch it draw.' : s.joint ? `Step ${cur + 1}/${N} · joint <b>${esc(s.joint)}</b>` :
+      `Step ${cur + 1}/${N} · stroke ${s.frame + 1}/${R.frames} · <b>${esc(s.tool)}</b>`;
+  }
+  function stop() { clearTimeout(timer); timer = null; $('rp-play').textContent = 'Play'; }
+  function tick() {
+    if (cur >= N - 1) { stop(); return; }
+    show(cur + 1);
+    timer = setTimeout(tick, (S[cur].joint ? 90 : 260) / +$('rp-speed').value);
+  }
+  function play() { if (timer) return stop(); if (cur >= N - 1) show(-1); $('rp-play').textContent = 'Pause'; tick(); }
+  function load(i) {
+    stop(); R = L[i]; S = R.steps; N = S.length;
+    $('rp-title').textContent = L.length > 1 ? 'Watch a drawing, stroke by stroke' : `One ${R.label} drawing, stroke by stroke`;
+    $('rp-sub').innerHTML = `<b>${esc(R.label)}</b> (${esc(R.run.startsWith('val') ? 'validation' : R.run)} pose ${esc(R.pose)}): ${esc(R.desc)} ` +
+      `It places ${S.length - R.frames} joint anchors, then draws ${R.frames} strokes. Judge scores: ` +
+      R.scores.map((v, k) => `${LAB[k]} <b>${v}</b>`).join(', ') + `. “${esc(R.note)}”`;
+    stage.style.backgroundSize = `${R.cols * 100}% ${R.rows * 100}%`;
+    code.innerHTML = S.map((s, k) => `<div data-i="${k}"><span class="n">${k + 1}</span>${esc(s.code)}</div>`).join('');
+    rows = [...code.children]; scrub.max = N - 1;
+    $('rpsel').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    show(-1);
+  }
+  $('rpsel').hidden = L.length < 2;
+  $('rpsel').innerHTML = L.map((r, i) => `<button data-i="${i}">${esc(r.label)}</button>`).join('');
+  $('rpsel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { load(+b.dataset.i); play(); } });
+  $('rp-play').addEventListener('click', play);
+  $('rp-prev').addEventListener('click', () => { stop(); show(cur - 1); });
+  $('rp-next').addEventListener('click', () => { stop(); show(cur + 1); });
+  scrub.addEventListener('input', () => { stop(); show(+scrub.value); });
+  $('rp-joints').addEventListener('change', () => show(cur));
+  $('rp-hl').addEventListener('change', () => show(cur));
+  code.addEventListener('click', e => { const r = e.target.closest('[data-i]'); if (r) { stop(); show(+r.dataset.i); } });
+  $('replay-sec').addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') return;
+    if (e.key === 'ArrowRight') { stop(); show(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { stop(); show(cur - 1); e.preventDefault(); }
+  });
+  load(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); if (cur < 0) play(); } }, {threshold: 0.5});
+    io.observe(stage);
+  }
+}
+function zoom(el) { const z = $('zoom'), d = z.firstElementChild; d.style.backgroundImage = `url('${el.dataset.img}')`; d.style.backgroundSize = el.style.backgroundSize; d.style.backgroundPosition = `${el.dataset.pos}% 0`; z.style.display = 'flex'; }
+document.addEventListener('click', e => { const p = e.target.closest('.pic'); if (p) zoom(p); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('pic')) { e.preventDefault(); zoom(e.target); } if (e.key === 'Escape') $('zoom').style.display = 'none'; });
+$('zoom').addEventListener('click', () => $('zoom').style.display = 'none');
+$('sort').addEventListener('change', () => gallery());
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  $('tsel').innerHTML = [4, 5, 6].map(t => `<button data-t="${t}">all ≥ ${t}</button>`).join('');
+  $('tsel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { thr = +b.dataset.t; teachChart(); } });
+  $('runsel').innerHTML = D.runs.map((r, i) => `<button data-i="${i}">${esc(r.label)} · ${esc(r.split)}</button>`).join('');
+  $('runsel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { run = +b.dataset.i; gallery(); } });
+  $('bsel').innerHTML = D.test_curves.map((c, i) => `<button data-i="${i}">${esc(c.label)}</button>`).join('');
+  $('bsel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { bsel = +b.dataset.i; baseChart(); } });
+  $('csel').innerHTML = [3, 4, 5].map(t => `<button data-t="${t}">all ≥ ${t}</button>`).join('');
+  $('csel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cthr = +b.dataset.t; cmpChart(); } });
+  if (D.test_curves.length < 2) $('cmp-sec').hidden = true; else cmpChart();
+  $('ssel').innerHTML = [4, 5, 6].map(t => `<button data-t="${t}">all ≥ ${t}</button>`).join('');
+  $('ssel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sthr = +b.dataset.t; sftChart(); } });
+  figs(); beforeAfter(); replay(); sftChart(); teacherData(); baseChart(); teachChart(); gallery();
+}).catch(err => { $('loading').textContent = 'Could not load the drawings: ' + err; });
+}
+</script>
+</body>
+</html>
