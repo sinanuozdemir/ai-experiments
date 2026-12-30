@@ -1,6 +1,6 @@
 # Gesture drawing: distilling Kimi K3.1 Pro into Inkling 2 Small
 
-A replication of [A Sketchy Teacher](https://madpanch.com/work/gesture-drawing/). A small model draws a charcoal gesture figure by writing code, one line per stroke, on a 100 × 100 grid. Claude Sonnet 5.6 scores each drawing from 1 to 10 on anatomy, pose match, gesture and whether it looks human-made. A drawing passes at threshold t if all four scores are at least t; code that doesn't compile fails.
+A shorter reproduction of [A Sketchy Teacher](https://madpanch.com/work/gesture-drawing/) by Madhavan Panchangam ([@madpanch](https://x.com/madpanch)), covering its distillation (SFT) stage only. Credit for the idea, the task and the charcoal-tool setup is his. A small model draws a charcoal gesture figure by writing code, one line per stroke, on a 100 × 100 grid. Claude Sonnet 5.6 scores each drawing from 1 to 10 on anatomy, pose match, gesture and whether it looks human-made. A drawing passes at threshold t if all four scores are at least t; code that doesn't compile fails.
 
 After supervised fine-tuning on 422 judged Kimi K3.1 Pro drawings, Inkling 2 Small passes the ≥ 5 bar on 52% of single drawings, up from 28% for the base model at its best setting, and it writes no reasoning tokens.
 

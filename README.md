@@ -28,5 +28,6 @@ pip install -r requirements.txt
 | Effort reducer: Muse Glimmer 30B and GLM 5.3 Flash | Does fine-tuning a model on its own compressed reasoning traces cut default-effort thinking tokens without costing accuracy? | [experiments/effort-reducer](experiments/effort-reducer/) |
 | Fireworks SMI public adapters | What do the Caveman, E-vasion, and Taste LoRAs change about GLM 5.3 Flash's answers? | [experiments/smi-public-adapters](experiments/smi-public-adapters/) |
 | Text-to-SQL SMI quickstart | Does a GLM LoRA write executable SQL better than a prompted base model? | [experiments/text2sql-smi](experiments/text2sql-smi/) |
+| Gesture drawing (shorter repro of [A Sketchy Teacher](https://madpanch.com/work/gesture-drawing/)) | Can distilling Kimi K3.1 Pro's code-drawn charcoal figures teach Inkling 2 Small to draw better gesture figures? | [experiments/gesture-drawing](experiments/gesture-drawing/) |
 
 Always more to come.
