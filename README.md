@@ -29,5 +29,6 @@ pip install -r requirements.txt
 | Fireworks SMI public adapters | What do the Caveman, E-vasion, and Taste LoRAs change about GLM 5.3 Flash's answers? | [experiments/smi-public-adapters](experiments/smi-public-adapters/) |
 | Text-to-SQL SMI quickstart | Does a GLM LoRA write executable SQL better than a prompted base model? | [experiments/text2sql-smi](experiments/text2sql-smi/) |
 | Gesture drawing (shorter repro of [A Sketchy Teacher](https://madpanch.com/work/gesture-drawing/)) | Can distilling Kimi K3.1 Pro's code-drawn charcoal figures teach Inkling 2 Small to draw better gesture figures? | [experiments/gesture-drawing](experiments/gesture-drawing/) |
+| GRPO for Lean proofs on miniF2F | Can reinforcement learning on easy auto-formalized theorems make Qwen 3.8 27B write more Lean proofs that verify? | [experiments/minif2f-qwen27b](experiments/minif2f-qwen27b/) |
 
 Always more to come.
