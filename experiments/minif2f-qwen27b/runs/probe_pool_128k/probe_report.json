@@ -1,0 +1,56 @@
+{
+ "1": {
+  "problems": 20,
+  "pass_rate": 0.3875,
+  "mixed": 0.35,
+  "all_fail": 0.45,
+  "all_pass": 0.2,
+  "cut": 0.0,
+  "median_tokens": 3685.5
+ },
+ "2": {
+  "problems": 20,
+  "pass_rate": 0.1375,
+  "mixed": 0.05,
+  "all_fail": 0.85,
+  "all_pass": 0.1,
+  "cut": 0.0125,
+  "median_tokens": 26498.0
+ },
+ "3": {
+  "problems": 20,
+  "pass_rate": 0.0625,
+  "mixed": 0.05,
+  "all_fail": 0.9,
+  "all_pass": 0.05,
+  "cut": 0.0,
+  "median_tokens": 30397.5
+ },
+ "4": {
+  "problems": 20,
+  "pass_rate": 0.0125,
+  "mixed": 0.05,
+  "all_fail": 0.95,
+  "all_pass": 0.0,
+  "cut": 0.0,
+  "median_tokens": 27672.5
+ },
+ "5": {
+  "problems": 20,
+  "pass_rate": 0.05,
+  "mixed": 0.0,
+  "all_fail": 0.95,
+  "all_pass": 0.05,
+  "cut": 0.0,
+  "median_tokens": 30677.0
+ },
+ "6": {
+  "problems": 20,
+  "pass_rate": 0.025,
+  "mixed": 0.1,
+  "all_fail": 0.9,
+  "all_pass": 0.0,
+  "cut": 0.0,
+  "median_tokens": 30261.0
+ }
+}

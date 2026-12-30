@@ -1,0 +1,1 @@
+{"title": "Valid pass rate by training step", "description": "64 valid problems x 2 samples at 128k, at steps 0, 10, 20, 26.", "source": {"kind": "file", "url": "/_blob/b7e39f931e02b146082f422c22b5d0cc", "name": "valid_by_step.csv", "format": "csv"}, "updated": {"at": "2026-12-30T21:00:00+00:00", "by": "Claude"}, "fixed": true}

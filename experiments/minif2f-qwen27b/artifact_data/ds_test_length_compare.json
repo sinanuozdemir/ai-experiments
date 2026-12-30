@@ -1,0 +1,1 @@
+{"title": "Test answer length, base vs GRPO", "description": "Completion tokens per test sample: medians (all, passing) and mean.", "source": {"kind": "file", "url": "/_blob/d0dae271a84f586d7b2ee0081f8f950a", "name": "test_length_compare.csv", "format": "csv"}, "updated": {"at": "2026-12-30T21:00:00+00:00", "by": "Claude"}, "fixed": true}

@@ -1,0 +1,39 @@
+{"corpus_rows": 509358, "single_theorem_difficulty_1_6": 456657, "decontam_drops_while_sampling": {"informal_8gram": 414, "formal_12gram": 1275, "same_numbers": 358, "unparsable": 581}, "candidates": 4680}
+8 sandboxes up in 3s: ['ivtx31w5gkeocy27wpwv3', 'iz7y4balax7bxqadknh86', 'i3kgrc4ndk5m81i4kgy99', 'ivsfmq7kle11x4kg044uk', 'isphn015j45oimnp7cbmh', 'i5br3x1gklh2e6x0gd608', 'i1plgny83cnlxw5g1xwfz', 'iopjsfmh84tlrtm9jbbms']
+warm-up done in 96s
+{
+ "corpus_rows": 509358,
+ "single_theorem_difficulty_1_6": 456657,
+ "decontam_drops_while_sampling": {
+  "informal_8gram": 414,
+  "formal_12gram": 1275,
+  "same_numbers": 358,
+  "unparsable": 581
+ },
+ "candidates": 4680,
+ "compile_ok": 4465,
+ "compile_fail": 215,
+ "train_pool": 3600,
+ "by_difficulty": {
+  "4": 600,
+  "3": 600,
+  "2": 600,
+  "1": 600,
+  "5": 600,
+  "6": 600
+ },
+ "by_source": {
+  "AoPs": 2572,
+  "DeepTheorem": 196,
+  "DeepScaleR": 156,
+  "DeepMath-103k": 310,
+  "NuminaMath-TIR": 277,
+  "DAPO-Math-17k": 68,
+  "OnlineMathContest": 1,
+  "Multi-Source_Math_Competition": 6,
+  "BlueMO": 4,
+  "TAL-SCQ5K": 2,
+  "IneqMath": 4,
+  "Omni-MATH": 4
+ }
+}

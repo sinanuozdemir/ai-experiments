@@ -1,0 +1,6 @@
+{
+ "model": "accounts/pyroworks/models/lean-qwen27b-grpo-d1-128k-s26",
+ "checkpoint": "accounts/pyroworks/trainingSessions/ts-c13693c92c8741bd87c099d84f27a61b/checkpoints/run-337247da2fae40c281e968eca7f0e611-lean-grpo-step-26-a7387467",
+ "session": "accounts/pyroworks/trainingSessions/ts-c13693c92c8741bd87c099d84f27a61b",
+ "step": 26
+}

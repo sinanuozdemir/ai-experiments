@@ -1,0 +1,14 @@
+normalized: ['mathd_algebra_24', 'mathd_algebra_487', 'mathd_numbertheory_552', 'amc12_2000_p6', 'mathd_numbertheory_543', 'amc12a_2010_p22', 'mathd_algebra_149', 'mathd_algebra_109', 'imo_1967_p3', 'imo_1979_p1']
+8 sandboxes up in 4s: ['imbhmi0xm6vyog87pyro5', 'is60ub0xy075nm7lkpko9', 'iyqq857djcqn7z0pktpcm', 'ithslht6u93eevx19zo6c', 'ikvk8u15t8mtiebg7x8el', 'i2itmf8vdg5v9hvc97a92', 'ifzk3xgr2awjb5d2f2g8b', 'idyrsdgte11jynr5b70y2']
+warm-up done in 97s
+statements: 487/488 compile with sorry; median 4.8s, max 6.1s, wall 111s
+BAD mathd_numbertheory_198 /tmp/p_5b5a60200f0541668d30374ff9b1aba7.lean:9:13: error: unexpected token; expected ')'
+
+judge[good]: want True got True (ok)
+judge[wrong]: want False got False (lean_error)
+judge[sorry]: want False got False (sorry)
+judge[changed]: want False got False (statement_changed)
+judge[changed_hyp]: want False got False (statement_changed)
+judge[in_comment]: want False got False (statement_changed)
+judge[axiom]: want False got False (bad_axioms:cheat)
+judge[native_decide]: want False got False (bad_axioms:Lean.ofReduceBool,Lean.trustCompiler)

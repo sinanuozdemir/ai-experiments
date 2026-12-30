@@ -1,0 +1,33 @@
+120 problems x 4 = 480 samples; 423 to do
+8 sandboxes up in 2s: ['igflk6elscuqdngcecwbl', 'im4r9p8w4y099cueavxlp', 'imyvnu7hx8blq17fcyinn', 'irtaecvy82858qzc3yxgf', 'iiydeabxlqqi0xesrytrm', 'ip3klphyrhmqgxdazztch', 'ijhajixoj5jqxpjmnau2d', 'iqs6olvugf1klglc5ku2w']
+warm-up done in 73s
+[20/423] pass 3 cut 0 $0.80 5.8min
+[40/423] pass 4 cut 0 $2.86 9.9min
+[60/423] pass 4 cut 0 $6.16 12.4min
+[80/423] pass 4 cut 0 $9.92 14.3min
+[100/423] pass 5 cut 0 $13.67 15.9min
+[120/423] pass 6 cut 0 $17.96 17.7min
+[140/423] pass 12 cut 0 $21.51 19.2min
+[160/423] pass 13 cut 0 $25.26 22.8min
+[180/423] pass 16 cut 0 $28.92 26.0min
+[200/423] pass 18 cut 0 $33.10 28.0min
+[220/423] pass 18 cut 0 $36.87 32.2min
+[240/423] pass 20 cut 0 $40.65 34.3min
+[260/423] pass 22 cut 0 $44.54 36.8min
+[280/423] pass 23 cut 0 $48.89 38.2min
+[300/423] pass 24 cut 0 $53.44 40.3min
+[320/423] pass 24 cut 0 $58.10 42.6min
+[340/423] pass 24 cut 0 $62.34 44.8min
+[360/423] pass 24 cut 0 $68.52 47.4min
+[380/423] pass 24 cut 0 $75.49 50.8min
+[400/423] pass 24 cut 0 $90.32 57.7min
+[420/423] pass 24 cut 0 $111.59 68.0min
+[423/423] pass 24 cut 1 $115.63 74.9min
+diff probs   pass  mixed  all0  all1   cut  med_tok
+   1    20   0.39   0.35  0.45  0.20  0.00     3686
+   2    20   0.14   0.05  0.85  0.10  0.01    26498
+   3    20   0.06   0.05  0.90  0.05  0.00    30398
+   4    20   0.01   0.05  0.95  0.00  0.00    27672
+   5    20   0.05   0.00  0.95  0.05  0.00    30677
+   6    20   0.03   0.10  0.90  0.00  0.00    30261
+total $117.71, 480 samples

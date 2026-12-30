@@ -1,0 +1,1 @@
+{"title": "Test pass curves at 128k", "description": "pass@k and pass^k per k, miniF2F-v2s test, 244 problems x 4 samples, Lean-verified.", "source": {"kind": "file", "url": "/_blob/e29c36a6ba0377b58f8738107e66efc2", "name": "baseline_pass_curve.csv", "format": "csv"}, "updated": {"at": "2026-12-29T22:15:05+00:00", "by": "Claude"}, "fixed": true}

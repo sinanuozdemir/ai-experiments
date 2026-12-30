@@ -1,0 +1,1 @@
+{"title": "Training pool probe by difficulty", "description": "FineLeanCorpus pool, 20 problems per difficulty x 4 samples at 128k, Lean-verified.", "source": {"kind": "file", "url": "/_blob/cdf10431926784ad722fcc56f867b810", "name": "probe_difficulty.csv", "format": "csv"}, "updated": {"at": "2026-12-29T22:15:05+00:00", "by": "Claude"}, "fixed": true}

@@ -1,0 +1,21 @@
+{
+ "split": "test",
+ "limit": null,
+ "k": 4,
+ "effort": "low",
+ "max_tokens": 131072,
+ "temperature": 1.0,
+ "workers": 64,
+ "boxes": 8,
+ "per_box": 3,
+ "out": "runs/test_base_low",
+ "base_model": "accounts/fireworks/models/qwen3p8-27b",
+ "tokenizer": "Qwen/Qwen3.8-27B",
+ "data": "miniF2F_v2s.jsonl",
+ "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+ "lean": "leanprover/lean4:v4.24.0",
+ "prompt": "Prove the following theorem in Lean 4 with Mathlib.\n\nInformal statement:\n{informal}\n\n```lean4\n{header}{formal_statement}\n  sorry\n```\n\nReplace `sorry` with a complete proof. Keep the theorem statement exactly as given. End your answer with the full Lean 4 code (imports, the theorem and its proof) in a single ```lean4 code block.",
+ "extended_from": "runs/test_base_low",
+ "extended_from_cap": 32768,
+ "method": "continue cut-off samples from their prefix; finished samples copied"
+}

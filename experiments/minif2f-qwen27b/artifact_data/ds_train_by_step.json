@@ -1,0 +1,1 @@
+{"title": "Training metrics by step", "description": "Per-step train pass rate, mean completion tokens and share of groups filtered out.", "source": {"kind": "file", "url": "/_blob/af8660690c5b548e3562a1b1cba4b7f1", "name": "train_by_step.csv", "format": "csv"}, "updated": {"at": "2026-12-30T21:00:00+00:00", "by": "Claude"}, "fixed": true}

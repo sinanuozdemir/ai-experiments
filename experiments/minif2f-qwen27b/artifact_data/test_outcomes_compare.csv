@@ -1,0 +1,9 @@
+outcome,base,grpo
+Lean error,471,437
+Proof verified,337,353
+Changed the statement,126,124
+Used sorry,32,45
+No code block,6,8
+Lean timeout,0,3
+Cut at 128k,1,0
+Forbidden axiom,3,6

@@ -1,0 +1,9 @@
+{
+ "split": "test",
+ "effort": "low",
+ "k": 4,
+ "cap": 131072,
+ "chunk": 16384,
+ "model_path": "pyroworks/run-337247da2fae40c281e968eca7f0e611/lean-grpo-step-26-a7387467",
+ "promoted": "accounts/pyroworks/models/lean-qwen27b-grpo-d1-128k-s26"
+}

@@ -1,0 +1,8 @@
+outcome,samples,share
+Lean error,471,0.4826
+Passed,337,0.3453
+Changed the statement,126,0.1291
+sorry / admit,32,0.0328
+No code block,6,0.0061
+Forbidden axiom,3,0.0031
+Cut off at 128k,1,0.001

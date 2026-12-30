@@ -1,0 +1,375 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .mf { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .mf h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+  .mf h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .mf .lede { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-lg); max-width: 62em; }
+  .mf .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+  .mf .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+  .mf .tile, .mf .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .mf .tile .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .mf .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+  .mf .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+  .mf .card { margin-bottom: var(--cds-gap-md); }
+  .mf .chart { position: relative; min-height: 260px; }
+  .mf .chart svg { display: block; width: 100%; overflow: visible; }
+  .mf .chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .mf .chart .axis path, .mf .chart .axis line { stroke: var(--cds-chart-axis); }
+  .mf .chart .grid line { stroke: var(--cds-chart-grid); }
+  .mf .chart .grid path { display: none; }
+  .mf .chart .vlab { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .mf .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .mf .key { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); flex-wrap: wrap; }
+  .mf .key i { display: inline-block; width: 22px; height: 0; border-top: 2px solid currentColor; vertical-align: middle; margin-right: 6px; }
+  .mf .key i.dash { border-top-style: dashed; }
+  .mf .tw { overflow-x: auto; }
+  .mf table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .mf th, .mf td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .mf th:first-child, .mf td:first-child { text-align: left; }
+  .mf th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .mf .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+  .mf .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .mf .tile .base { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .mf h2.sec { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); }
+</style>
+
+<div class="mf">
+  <h1 id="title">miniF2F Lean: GRPO on Qwen 3.8 27B</h1>
+  <p class="lede" id="lede">One round of GRPO (26 steps on 600 easy FineLeanCorpus theorems, 128k token cap, reward = Lean-verified proof) made Qwen 3.8 27B solve a few more distinct miniF2F-v2s test problems across 4 tries, but no more reliably on any single try, and with longer answers. The breadth gain is borderline significant; the single-try gain is within noise.</p>
+
+  <div class="tiles" id="tiles">
+    <div class="tile" id="t-p1" data-embeddable><div class="lab">Test pass@1, after GRPO</div><div class="num dash-skeleton" data-draw="p1" data-source="test_before_after" data-field="grpo_pass_at_k" data-where="k=1">—</div><div class="base">base <span data-draw="p1b" data-source="test_before_after" data-field="base_pass_at_k" data-where="k=1">—</span></div></div>
+    <div class="tile" id="t-p4" data-embeddable><div class="lab">Test pass@4 (any of 4), after</div><div class="num dash-skeleton" data-draw="p4" data-source="test_before_after" data-field="grpo_pass_at_k" data-where="k=4">—</div><div class="base">base <span data-draw="p4b" data-source="test_before_after" data-field="base_pass_at_k" data-where="k=4">—</span></div></div>
+    <div class="tile" id="t-pp4" data-embeddable><div class="lab">Test pass^4 (all 4), after</div><div class="num dash-skeleton" data-draw="pp4" data-source="test_before_after" data-field="grpo_pass_pow_k" data-where="k=4">—</div><div class="base">base <span data-draw="pp4b" data-source="test_before_after" data-field="base_pass_pow_k" data-where="k=4">—</span></div></div>
+    <div class="tile" id="t-spend" data-embeddable><div class="lab">Total spend (USD)</div><div class="num dash-skeleton" data-draw="spend" data-source="spend_total">—</div><div class="base">training is an estimate</div></div>
+  </div>
+
+  <div class="card" id="ba-card" data-embeddable>
+    <h2 id="ba-h">Before and after on miniF2F-v2s test (244 problems × 4 samples, 128k cap)</h2>
+    <p class="sub">x = k samples per problem. Solid: pass@k, at least one of k passes. Dashed: pass^k, all k pass. Same prompt, sampler, cap and Lean judge for both models.</p>
+    <div class="key"><span><i data-draw="keyb"></i>Base</span><span><i data-draw="keyg"></i>GRPO step 26</span><span><i style="color: var(--color-fg-muted)"></i>pass@k</span><span><i class="dash" style="color: var(--color-fg-muted)"></i>pass^k</span></div>
+    <div class="chart dash-skeleton" id="ba-chart" data-draw="bachart" data-source="test_before_after"></div>
+    <div class="tw">
+      <table id="ba-table" data-source="test_before_after" data-row-key="k">
+        <thead><tr>
+          <th data-field="k">k</th><th data-field="base_pass_at_k">Base pass@k</th><th data-field="grpo_pass_at_k">GRPO pass@k</th>
+          <th data-field="diff">Difference</th><th data-field="ci95_low">95% CI low</th><th data-field="ci95_high">95% CI high</th><th data-field="p_diff_le_0">P(no gain)</th>
+          <th data-field="base_pass_pow_k">Base pass^k</th><th data-field="grpo_pass_pow_k">GRPO pass^k</th>
+        </tr></thead>
+        <tbody data-draw="batable"></tbody>
+      </table>
+    </div>
+    <p class="note" id="ba-note">Paired bootstrap over the same 244 problems (10,000 resamples). Problems solved at least once: 24 gained, 13 lost. pass^4 is unchanged at 0.197: training spread successes over more problems rather than making the model more consistent.</p>
+  </div>
+
+  <h2 class="sec" id="train-sec">The training run</h2>
+  <div class="grid2">
+    <div class="card" id="valid-card" data-embeddable>
+      <h2 id="valid-h">Valid pass rate during training</h2>
+      <p class="sub">64 miniF2F-v2s valid problems × 2 samples at 128k, used to pick the checkpoint. Step 26 was best and was the one tested.</p>
+      <div class="chart dash-skeleton" id="valid-chart" data-draw="validchart" data-source="valid_by_step"></div>
+    </div>
+    <div class="card" id="tok-card" data-embeddable>
+      <h2 id="tok-h">Mean answer length per training step</h2>
+      <p class="sub">Tokens per sample on that step's training problems. Each step sees new problems, so it is noisy, but the trend is up.</p>
+      <div class="chart dash-skeleton" id="tok-chart" data-draw="tokchart" data-source="train_by_step"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" id="oc-card" data-embeddable>
+      <h2 id="oc-h">How test samples ended, base vs GRPO</h2>
+      <p class="sub">976 samples each. Fewer Lean errors and more verified proofs, but also more <code>sorry</code> placeholders.</p>
+      <div class="key"><span><i data-draw="keyb2"></i>Base</span><span><i data-draw="keyg2"></i>GRPO step 26</span></div>
+      <div class="chart dash-skeleton" id="oc-chart" data-draw="occhart" data-source="test_outcomes_compare"></div>
+    </div>
+    <div class="card" id="len-card" data-embeddable>
+      <h2 id="len-h">Answer length on test</h2>
+      <p class="sub">Completion tokens per sample, thinking included.</p>
+      <div class="tw">
+        <table id="len-table" data-source="test_length_compare" data-row-key="model">
+          <thead><tr><th data-field="model">Model</th><th data-field="median_tokens_all">Median, all</th><th data-field="median_tokens_passing">Median, passing</th><th data-field="mean_tokens_all">Mean, all</th></tr></thead>
+          <tbody data-draw="lentable"></tbody>
+        </table>
+      </div>
+      <p class="note" id="len-note">Setup: LoRA rank 32, lr 2e-5, GRPO with 8 groups × 8 samples per step, temperature 1.0, on-policy; only groups with both passes and fails train. 600 difficulty-1 problems, one pass; the run ended at step 26 when they ran out.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="bg-sec">Background: the base model and the training pool</h2>
+  <div class="grid2">
+    <div class="card" id="outcome-card" data-embeddable>
+      <h2 id="outcome-h">How each test sample ended</h2>
+      <p class="sub">976 samples at the 128k cap. Wrong proofs, not truncation, are the ceiling.</p>
+      <div class="chart dash-skeleton" id="outcomes" data-draw="outcomes" data-source="baseline_outcomes"></div>
+    </div>
+    <div class="card" id="length-card" data-embeddable>
+      <h2 id="length-h">Pass rate by completion length (test)</h2>
+      <p class="sub">The longer the model thinks, the less likely the proof is right. Nothing past 64k tokens passed.</p>
+      <div class="chart dash-skeleton" id="length" data-draw="length" data-source="baseline_length"></div>
+    </div>
+  </div>
+
+  <div class="card" id="probe-card" data-embeddable>
+    <h2 id="probe-h">Training pool probe at 128k: which difficulties can GRPO learn from?</h2>
+    <p class="sub">20 FineLeanCorpus problems per difficulty × 4 samples. A GRPO group teaches only when some samples pass and some fail ("mixed").</p>
+    <div class="key"><span><i style="color: var(--cds-chart-1, currentColor)" data-draw="keyp1"></i>Mixed problems (usable)</span><span><i data-draw="keyp2"></i>Sample pass rate</span></div>
+    <div class="chart dash-skeleton" id="probe-chart" data-draw="probechart" data-source="probe_difficulty"></div>
+    <div class="tw">
+      <table id="probe-table" data-source="probe_difficulty" data-row-key="difficulty">
+        <thead><tr>
+          <th data-field="difficulty">Difficulty</th><th data-field="pass_rate">Pass rate</th><th data-field="mixed">Mixed</th>
+          <th data-field="all_fail">All fail</th><th data-field="all_pass">All pass</th><th data-field="statement_changed">Changed statement</th>
+          <th data-field="mean_tokens">Mean tokens</th><th data-field="median_tokens">Median tokens</th><th data-field="cut">Cut at 128k</th>
+        </tr></thead>
+        <tbody data-draw="probetable"></tbody>
+      </table>
+    </div>
+    <p class="note" id="probe-note">Difficulty 1 passes at about the same rate as the miniF2F test set; difficulties 2–6 are much harder for this model, and every pass in the probe finished under 16k tokens.</p>
+  </div>
+
+  <div class="card" id="spend-card" data-embeddable>
+    <h2 id="spend-h">Spend</h2>
+    <div class="tw">
+      <table id="spend-table" data-source="spend" data-row-key="item">
+        <thead><tr><th data-field="item">Item</th><th data-field="usd">USD</th><th data-field="basis">Basis</th></tr></thead>
+        <tbody data-draw="spendtable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.mf = {
+    pct: d3.format('.1%'),
+    pct0: d3.format('.0%'),
+    num: (v) => +v,
+    ok: (id) => dash.data(id).status === 'ok',
+    clearSkel: (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); },
+    fail: (el, id) => {
+      const s = dash.data(id).status;
+      if (s === 'error') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'err'; p.textContent = 'This chart could not load its data.'; el.appendChild(p); return true; }
+      if (s !== 'ok') { el.replaceChildren(); return true; }
+      return false;
+    },
+    tip: (el) => { let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); } return t; },
+    showTip: (el, t, text, x, y) => { t.textContent = text; t.hidden = false; const w = el.clientWidth; const tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px'; t.style.top = Math.max(0, y - 34) + 'px'; },
+  };
+
+  dash.calc('spend_total', {
+    title: 'Total spend',
+    description: 'Sum of every spend line.',
+    inputs: ['spend'],
+    fn: (spend) => Math.round(spend.reduce((s, r) => s + +r.usd, 0) * 100) / 100,
+  });
+
+  const tileFor = (name, field, k) => dash.draw(name, (el) => {
+    mf.clearSkel(el, 'test_before_after');
+    if (!mf.ok('test_before_after')) { el.textContent = '—'; return; }
+    const r = dash.data('test_before_after').data.find((d) => +d.k === k);
+    el.textContent = r ? (+r[field]).toFixed(3) : '—';
+  });
+  tileFor('p1', 'grpo_pass_at_k', 1); tileFor('p1b', 'base_pass_at_k', 1);
+  tileFor('p4', 'grpo_pass_at_k', 4); tileFor('p4b', 'base_pass_at_k', 4);
+  tileFor('pp4', 'grpo_pass_pow_k', 4); tileFor('pp4b', 'base_pass_pow_k', 4);
+
+  dash.draw('spend', (el) => {
+    const c = dash.data('spend_total');
+    if (c.status !== 'loading') el.classList.remove('dash-skeleton');
+    el.textContent = c.status === 'ok' && c.data != null ? '$' + d3.format(',.0f')(c.data) : '—';
+  });
+
+  ['keyb', 'keyb2'].forEach((n) => dash.draw(n, (el) => { el.style.color = dash.colors[0]; }));
+  ['keyg', 'keyg2'].forEach((n) => dash.draw(n, (el) => { el.style.color = dash.colors[1]; }));
+  dash.draw('keyp1', (el) => { el.style.color = dash.colors[0]; });
+  dash.draw('keyp2', (el) => { el.style.color = dash.colors[1]; });
+</script>
+
+
+<script>
+  const hbars = (name, id, labelF, valF, fmt, tipF) => dash.draw(name, (el) => {
+    mf.clearSkel(el, id);
+    if (mf.fail(el, id)) return;
+    const rows = dash.data(id).data;
+    el.replaceChildren();
+    const W = el.clientWidth, bh = 26, m = { t: 4, r: 56, b: 6, l: 10 };
+    const H = m.t + m.b + rows.length * bh;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows.map((r) => `${r[labelF]}: ${fmt(+r[valF])}`).join('; '));
+    const probe = svg.append('text').attr('class', 'vlab');
+    let lw = 0; rows.forEach((r) => { probe.text(r[labelF]); lw = Math.max(lw, probe.node().getComputedTextLength()); });
+    probe.remove();
+    const x0 = m.l + lw + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r[valF]) || 1]).range([0, Math.max(10, W - x0 - m.r)]);
+    const t = mf.tip(el);
+    rows.forEach((r, i) => {
+      const yy = m.t + i * bh;
+      svg.append('text').attr('class', 'vlab').attr('x', m.l).attr('y', yy + bh / 2 + 4).text(r[labelF]);
+      svg.append('rect').attr('x', x0).attr('y', yy + 4).attr('height', bh - 8).attr('width', Math.max(1, x(+r[valF]))).attr('rx', 3)
+        .style('fill', dash.colors[0])
+        .on('pointerenter pointermove', (ev) => { const b = el.getBoundingClientRect(); mf.showTip(el, t, tipF(r), ev.clientX - b.left, ev.clientY - b.top); })
+        .on('pointerleave', () => { t.hidden = true; });
+      svg.append('text').attr('class', 'vlab').attr('x', x0 + x(+r[valF]) + 6).attr('y', yy + bh / 2 + 4).text(fmt(+r[valF]));
+    });
+  });
+  hbars('outcomes', 'baseline_outcomes', 'outcome', 'samples', d3.format(','), (r) => `${r.outcome}: ${r.samples} samples (${mf.pct(+r.share)})`);
+  hbars('length', 'baseline_length', 'length', 'pass_rate', d3.format('.0%'), (r) => `${r.length} tokens: ${r.passed} of ${r.samples} passed (${mf.pct(+r.pass_rate)})`);
+</script>
+
+<script>
+  dash.draw('probechart', (el) => {
+    mf.clearSkel(el, 'probe_difficulty');
+    if (mf.fail(el, 'probe_difficulty')) return;
+    const rows = dash.data('probe_difficulty').data.map((d) => ({ d: d.difficulty, mixed: +d.mixed, pass: +d.pass_rate }));
+    el.replaceChildren();
+    const W = el.clientWidth, H = 240, m = { t: 18, r: 10, b: 34, l: 40 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.d)).range([m.l, W - m.r]).padding(0.25);
+    const xi = d3.scaleBand().domain(['mixed', 'pass']).range([0, x.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, 0.5]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows.map((r) => `difficulty ${r.d}: ${mf.pct0(r.mixed)} mixed, ${mf.pct0(r.pass)} pass rate`).join('; '));
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((d) => 'diff ' + d));
+    const t = mf.tip(el);
+    rows.forEach((r) => {
+      [['mixed', 0], ['pass', 1]].forEach(([f, ci]) => {
+        const bx = x(r.d) + xi(f), v = r[f];
+        svg.append('rect').attr('x', bx).attr('width', xi.bandwidth()).attr('y', y(v)).attr('height', Math.max(1, y(0) - y(v))).attr('rx', 3)
+          .style('fill', dash.colors[ci])
+          .on('pointerenter pointermove', (ev) => { const b = el.getBoundingClientRect(); mf.showTip(el, t, `Difficulty ${r.d}: ${f === 'mixed' ? 'mixed problems' : 'sample pass rate'} ${mf.pct0(v)}`, ev.clientX - b.left, ev.clientY - b.top); })
+          .on('pointerleave', () => { t.hidden = true; });
+        if (xi.bandwidth() > 18) svg.append('text').attr('class', 'vlab').attr('text-anchor', 'middle').attr('x', bx + xi.bandwidth() / 2).attr('y', y(v) - 4).text(mf.pct0(v));
+      });
+    });
+  });
+
+  dash.draw('probetable', (tb) => {
+    if (!mf.ok('probe_difficulty')) { tb.replaceChildren(); return; }
+    const f = mf.pct0;
+    d3.select(tb).selectAll('tr').data(dash.data('probe_difficulty').data, (d) => d.difficulty).join('tr').each(function (d) {
+      d3.select(this).selectAll('td').data([d.difficulty, f(+d.pass_rate), f(+d.mixed), f(+d.all_fail), f(+d.all_pass), f(+d.statement_changed),
+        d3.format(',')(+d.mean_tokens), d3.format(',')(+d.median_tokens), d3.format('.1%')(+d.cut)]).join('td').text((v) => v);
+    });
+  });
+
+  dash.draw('spendtable', (tb) => {
+    if (!mf.ok('spend')) { tb.replaceChildren(); return; }
+    d3.select(tb).selectAll('tr').data(dash.data('spend').data, (d) => d.item).join('tr').each(function (d) {
+      d3.select(this).selectAll('td').data([d.item, '$' + d3.format(',.2f')(+d.usd), d.basis]).join('td').text((v) => v);
+    });
+  });
+</script>
+
+<script>
+  dash.draw('bachart', (el) => {
+    const id = 'test_before_after';
+    mf.clearSkel(el, id);
+    if (mf.fail(el, id)) return;
+    const rows = dash.data(id).data.map((d) => ({ k: +d.k, b_at: +d.base_pass_at_k, g_at: +d.grpo_pass_at_k, b_pw: +d.base_pass_pow_k, g_pw: +d.grpo_pass_pow_k }));
+    el.replaceChildren();
+    const W = el.clientWidth, H = 280, m = { t: 12, r: 56, b: 34, l: 40 };
+    const x = d3.scalePoint().domain(rows.map((d) => d.k)).range([m.l, W - m.r]).padding(0.2);
+    const y = d3.scaleLinear().domain([0, 0.7]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'pass@4 rises from 0.500 (base) to 0.545 (GRPO); pass^4 stays at 0.197 for both.');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(7).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(7).tickFormat(d3.format('.1f')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((k) => 'k=' + k));
+    const series = [['b_at', 0, null, true], ['g_at', 1, null, true], ['b_pw', 0, '6 4', false], ['g_pw', 1, '6 4', false]];
+    const ends = [];
+    series.forEach(([f, ci, da, filled]) => {
+      const col = dash.colors[ci];
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2).attr('stroke-dasharray', da)
+        .attr('d', d3.line().x((d) => x(d.k)).y((d) => y(d[f])));
+      svg.selectAll(null).data(rows).join('circle').attr('cx', (d) => x(d.k)).attr('cy', (d) => y(d[f])).attr('r', 4.5)
+        .style('fill', filled ? col : 'var(--color-panel)').style('stroke', col).attr('stroke-width', 2);
+      ends.push(rows[rows.length - 1][f]);
+    });
+    const placed = [];
+    [...new Set(ends.map((v) => v.toFixed(3)))].map(Number).sort((a, b) => a - b).forEach((v) => {
+      let py = y(v) + 4; if (placed.length && placed[placed.length - 1] - py < 12) py = placed[placed.length - 1] - 12;
+      placed.push(py);
+      svg.append('text').attr('class', 'vlab').attr('x', x(rows[rows.length - 1].k) + 9).attr('y', py).text(v.toFixed(3));
+    });
+    const t = mf.tip(el);
+    svg.selectAll(null).data(rows).join('rect').attr('x', (d) => x(d.k) - 30).attr('y', m.t).attr('width', 60).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, d) => mf.showTip(el, t, `k=${d.k}: pass@k ${d.b_at.toFixed(3)} → ${d.g_at.toFixed(3)} · pass^k ${d.b_pw.toFixed(3)} → ${d.g_pw.toFixed(3)}`, x(d.k) * el.clientWidth / W, y(d.g_at) * el.clientHeight / H))
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+
+  dash.draw('batable', (tb) => {
+    if (!mf.ok('test_before_after')) { tb.replaceChildren(); return; }
+    const f3 = (v) => (+v).toFixed(3), s3 = (v) => (+v > 0 ? '+' : '') + (+v).toFixed(3);
+    d3.select(tb).selectAll('tr').data(dash.data('test_before_after').data, (d) => d.k).join('tr').each(function (d) {
+      d3.select(this).selectAll('td').data([d.k, f3(d.base_pass_at_k), f3(d.grpo_pass_at_k), s3(d.diff), s3(d.ci95_low), s3(d.ci95_high), f3(d.p_diff_le_0), f3(d.base_pass_pow_k), f3(d.grpo_pass_pow_k)]).join('td').text((v) => v);
+    });
+  });
+
+  const stepLine = (name, id, field, yFmt, yMax, lab, tipF) => dash.draw(name, (el) => {
+    mf.clearSkel(el, id);
+    if (mf.fail(el, id)) return;
+    const rows = dash.data(id).data.map((d) => ({ s: +d.step, v: +d[field] }));
+    el.replaceChildren();
+    const W = el.clientWidth, H = 240, m = { t: 14, r: 44, b: 34, l: 48 };
+    const x = d3.scaleLinear().domain([0, 26]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, yMax]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', lab);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((s) => 'step ' + s));
+    const col = dash.colors[1];
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.s)).y((d) => y(d.v)));
+    if (rows.length <= 8) {
+      svg.selectAll(null).data(rows).join('circle').attr('cx', (d) => x(d.s)).attr('cy', (d) => y(d.v)).attr('r', 4.5).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+      svg.selectAll(null).data(rows).join('text').attr('class', 'vlab').attr('text-anchor', 'middle').attr('x', (d) => x(d.s)).attr('y', (d) => y(d.v) - 10).text((d) => d.v.toFixed(3));
+    }
+    const t = mf.tip(el);
+    const bis = d3.bisector((d) => d.s).center;
+    const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').attr('hidden', true);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const d = rows[bis(rows, x.invert(px))];
+        cross.attr('x1', x(d.s)).attr('x2', x(d.s)).attr('hidden', null);
+        mf.showTip(el, t, tipF(d), x(d.s) * el.clientWidth / W, y(d.v) * el.clientHeight / H);
+      })
+      .on('pointerleave', () => { t.hidden = true; cross.attr('hidden', true); });
+  });
+  stepLine('validchart', 'valid_by_step', 'valid_pass_rate', d3.format('.1f'), 0.5, 'Valid pass rate 0.258 at step 0, 0.273 at 10, 0.289 at 20, 0.328 at 26.', (d) => `step ${d.s}: valid pass rate ${d.v.toFixed(3)}`);
+  stepLine('tokchart', 'train_by_step', 'mean_completion_tokens', d3.format('~s'), 18000, 'Mean training answer length rises from about 5k tokens early to about 10k late, with spikes to 17k.', (d) => `step ${d.s}: ${d3.format(',')(d.v)} tokens per sample`);
+
+  dash.draw('occhart', (el) => {
+    const id = 'test_outcomes_compare';
+    mf.clearSkel(el, id);
+    if (mf.fail(el, id)) return;
+    const rows = dash.data(id).data.map((d) => ({ o: d.outcome, b: +d.base, g: +d.grpo }));
+    el.replaceChildren();
+    const W = el.clientWidth, gh = 34, m = { t: 4, r: 44, b: 4, l: 10 };
+    const H = m.t + m.b + rows.length * gh;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows.map((r) => `${r.o}: base ${r.b}, GRPO ${r.g}`).join('; '));
+    const probe = svg.append('text').attr('class', 'vlab');
+    let lw = 0; rows.forEach((r) => { probe.text(r.o); lw = Math.max(lw, probe.node().getComputedTextLength()); }); probe.remove();
+    const x0 = m.l + lw + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.b, r.g))]).range([0, Math.max(10, W - x0 - m.r)]);
+    const t = mf.tip(el);
+    rows.forEach((r, i) => {
+      const yy = m.t + i * gh;
+      svg.append('text').attr('class', 'vlab').attr('x', m.l).attr('y', yy + gh / 2 + 4).text(r.o);
+      [['b', 0, 3], ['g', 1, 17]].forEach(([f, ci, off]) => {
+        svg.append('rect').attr('x', x0).attr('y', yy + off).attr('height', 12).attr('width', Math.max(1, x(r[f]))).attr('rx', 3).style('fill', dash.colors[ci])
+          .on('pointerenter pointermove', (ev) => { const bb = el.getBoundingClientRect(); mf.showTip(el, t, `${r.o}: base ${r.b}, GRPO ${r.g}`, ev.clientX - bb.left, ev.clientY - bb.top); })
+          .on('pointerleave', () => { t.hidden = true; });
+        svg.append('text').attr('class', 'vlab').attr('x', x0 + x(r[f]) + 5).attr('y', yy + off + 10).text(r[f]);
+      });
+    });
+  });
+
+  dash.draw('lentable', (tb) => {
+    if (!mf.ok('test_length_compare')) { tb.replaceChildren(); return; }
+    const n = d3.format(',');
+    d3.select(tb).selectAll('tr').data(dash.data('test_length_compare').data, (d) => d.model).join('tr').each(function (d) {
+      d3.select(this).selectAll('td').data([d.model, n(+d.median_tokens_all), n(+d.median_tokens_passing), n(+d.mean_tokens_all)]).join('td').text((v) => v);
+    });
+  });
+</script>

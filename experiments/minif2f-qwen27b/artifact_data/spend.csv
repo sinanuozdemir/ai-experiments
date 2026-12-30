@@ -1,0 +1,8 @@
+item,usd,basis
+"Effort pilot (valid, 3 efforts)",17.84,logged per sample
+Test baseline at 32k,81.7,logged per sample
+Extend cut-off test samples to 128k,30.63,logged per sample
+Training pool probe at 128k,117.71,logged per sample; excludes ~35 discarded samples
+Stopped training run (no updates),23.0,estimated from token counts
+"GRPO training run (26 steps, difficulty 1, 128k)",330.0,estimated from token counts
+Test before/after (244 x 4 at 128k),142.15,logged per sample

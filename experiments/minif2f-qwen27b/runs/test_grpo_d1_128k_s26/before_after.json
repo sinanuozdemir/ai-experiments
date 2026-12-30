@@ -1,0 +1,62 @@
+{
+ "table": [
+  {
+   "k": 1,
+   "base pass@k": 0.3452868852459016,
+   "GRPO pass@k": 0.36168032786885246,
+   "diff": 0.01639344262295082,
+   "CI95 low": -0.00819672131147541,
+   "CI95 high": 0.042008196721311473,
+   "P(diff<=0)": 0.1094
+  },
+  {
+   "k": 2,
+   "base pass@k": 0.42827868852459017,
+   "GRPO pass@k": 0.4583333333333333,
+   "diff": 0.03005464480874317,
+   "CI95 low": -0.00273224043715847,
+   "CI95 high": 0.06352459016393443,
+   "P(diff<=0)": 0.036
+  },
+  {
+   "k": 3,
+   "base pass@k": 0.4713114754098361,
+   "GRPO pass@k": 0.5112704918032787,
+   "diff": 0.039959016393442626,
+   "CI95 low": 0.0,
+   "CI95 high": 0.08196721311475409,
+   "P(diff<=0)": 0.0272
+  },
+  {
+   "k": 4,
+   "base pass@k": 0.5,
+   "GRPO pass@k": 0.5450819672131147,
+   "diff": 0.045081967213114756,
+   "CI95 low": -0.004098360655737705,
+   "CI95 high": 0.0942622950819672,
+   "P(diff<=0)": 0.04
+  }
+ ],
+ "outcomes": {
+  "base": {
+   "lean_error": 471,
+   "passed": 337,
+   "statement_changed": 126,
+   "sorry": 32,
+   "bad_axioms:Lean.ofReduceBool,Lean.trustCompiler": 3,
+   "no_code_block": 6,
+   "cut at cap": 1,
+   "timeout": 0
+  },
+  "GRPO s26": {
+   "lean_error": 437,
+   "passed": 353,
+   "statement_changed": 124,
+   "sorry": 45,
+   "bad_axioms:Lean.ofReduceBool,Lean.trustCompiler": 6,
+   "no_code_block": 8,
+   "cut at cap": 0,
+   "timeout": 3
+  }
+ }
+}
